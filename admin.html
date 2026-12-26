@@ -3,203 +3,40 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>لوحة الإدارة - مكتبة طيبة</title>
-<link rel="stylesheet" href="assets/css/styles.css">
+<meta name="theme-color" content="#0f5132">
+<title>لوحة التحكم - مكتبة طيبة</title>
 <link rel="stylesheet" href="assets/css/admin.css">
 </head>
-<body class="admin-body">
+<body>
 
-<header class="adm-top">
-  <div class="adm-top-inner">
+<header class="adm-header">
+  <div class="adm-header-in">
     <div class="adm-brand">
-      <span class="adm-mark" aria-hidden="true">م</span>
+      <span class="adm-logo" aria-hidden="true">م</span>
       <div class="adm-brand-text">
-        <h1 class="adm-title">لوحة إدارة مكتبة طيبة</h1>
-        <p class="adm-email" id="admin-email">مش داخل</p>
+        <h1>لوحة التحكم</h1>
+        <span class="adm-sub">MAKTABET TAYBA · ADMIN</span>
       </div>
-    </div>
-    <div class="adm-top-actions">
-      <a class="adm-ghost" href="index.html">المتجر</a>
-      <button type="button" class="adm-ghost" id="btn-logout" hidden>خروج</button>
     </div>
   </div>
 </header>
 
 <main class="adm-main">
 
-  <!-- دخول الأدمن -->
-  <section class="adm-card adm-gate" id="login-panel">
-    <h2 class="adm-card-title">دخول الأدمن</h2>
-    <p class="adm-note">اكتب إيميلك وكلمة السر عشان تدخل على الطلبات والمنتجات.</p>
-    <form id="login-form" class="adm-gate-form">
-      <label class="field">
-        <span class="field-label">الإيميل</span>
-        <input type="email" id="login-email" autocomplete="username" placeholder="you@example.com" required>
-      </label>
-      <label class="field">
-        <span class="field-label">كلمة السر</span>
-        <input type="password" id="login-password" autocomplete="current-password" required>
-      </label>
-      <button type="submit" class="btn-primary" id="login-submit">دخول</button>
-    </form>
-    <p class="form-error" id="login-error" hidden></p>
-  </section>
-
-  <!-- اللوحة -->
-  <div id="admin-app" hidden>
-
-    <nav class="adm-tabs" role="tablist" aria-label="أقسام الإدارة">
-      <button type="button" class="adm-tab" role="tab" id="tabbtn-orders" data-tab="orders" aria-selected="true">
-        الطلبات<span class="tab-badge" id="orders-badge" hidden>0</span>
-      </button>
-      <button type="button" class="adm-tab" role="tab" id="tabbtn-products" data-tab="products" aria-selected="false">المنتجات</button>
-    </nav>
-
-    <!-- الطلبات -->
-    <section id="tab-orders">
-      <div class="adm-card">
-        <div class="adm-card-head">
-          <div>
-            <h2 class="adm-card-title">الطلبات</h2>
-            <p class="adm-note" id="orders-note">الطلبات اللي جاية من المتجر.</p>
-          </div>
-          <div class="adm-actions">
-            <button type="button" class="adm-btn" id="btn-orders-refresh">تحديث</button>
-            <button type="button" class="adm-btn" id="btn-orders-export">تصدير</button>
-          </div>
-        </div>
-
-        <form class="adm-row adm-pw-row" id="password-form" hidden>
-          <label class="field field-grow">
-            <span class="field-label">كلمة سر جديدة (8 حروف على الأقل)</span>
-            <input type="password" id="new-password" autocomplete="new-password" minlength="8">
-          </label>
-          <label class="field field-grow">
-            <span class="field-label">تأكيد كلمة السر</span>
-            <input type="password" id="confirm-password" autocomplete="new-password" minlength="8">
-          </label>
-          <button type="submit" class="adm-btn adm-btn-primary">تغيير كلمة السر</button>
-        </form>
-        <p class="adm-note" id="password-msg" hidden></p>
-
-        <div class="orders-grid" id="orders-rows"></div>
-        <p class="orders-empty" id="orders-empty" hidden>مفيش طلبات لسه.</p>
-      </div>
-    </section>
-
-    <!-- المنتجات -->
-    <section id="tab-products" hidden>
-      <div class="adm-card">
-        <div class="adm-card-head">
-          <div>
-            <h2 class="adm-card-title">المنتجات</h2>
-            <p class="adm-note" id="admin-stats"></p>
-          </div>
-          <div class="adm-actions">
-            <button type="button" class="adm-btn adm-btn-primary" id="btn-new">منتج جديد</button>
-            <button type="button" class="adm-btn" id="btn-export">تصدير products.json</button>
-            <label class="adm-btn adm-btn-file">
-              استيراد
-              <input type="file" id="file-import" accept="application/json,.json" hidden>
-            </label>
-            <button type="button" class="adm-btn adm-btn-danger" id="btn-reset">رجوع للأصل</button>
-          </div>
-        </div>
-
-        <label class="field">
-          <span class="field-label">بحث في المنتجات</span>
-          <input type="search" id="admin-search" placeholder="اسم المنتج أو السلسلة…">
-        </label>
-
-        <div class="table-wrap">
-          <table class="admin-table">
-            <thead>
-              <tr>
-                <th scope="col">الصورة</th>
-                <th scope="col">الاسم</th>
-                <th scope="col">السعر</th>
-                <th scope="col">قبل الخصم</th>
-                <th scope="col">السلسلة</th>
-                <th scope="col">إجراءات</th>
-              </tr>
-            </thead>
-            <tbody id="admin-rows"></tbody>
-          </table>
-        </div>
-        <p class="panel-note" id="list-empty" hidden>مفيش منتجات مطابقة.</p>
-      </div>
-    </section>
-
-    <!-- فورم المنتج -->
-    <section class="adm-card" id="form-panel" hidden>
-      <div class="adm-card-head">
-        <h2 class="adm-card-title" id="form-title">منتج جديد</h2>
-        <button type="button" class="adm-btn" id="btn-cancel">إلغاء</button>
-      </div>
-      <form id="product-form" class="form-grid">
-        <input type="hidden" id="f-id">
-
-        <label class="field field-wide">
-          <span class="field-label">اسم المنتج</span>
-          <input type="text" id="f-name" required placeholder="مثال: سلاح التلميذ في اللغة العربية - الصف الأول الإعدادي">
-        </label>
-
-        <label class="field">
-          <span class="field-label">السعر (ج.م)</span>
-          <input type="number" id="f-price" min="0" step="1" required>
-        </label>
-
-        <label class="field">
-          <span class="field-label">السعر قبل الخصم (اختياري)</span>
-          <input type="number" id="f-old" min="0" step="1">
-        </label>
-
-        <label class="field">
-          <span class="field-label">القسم</span>
-          <select id="f-category"></select>
-        </label>
-
-        <label class="field">
-          <span class="field-label">السلسلة</span>
-          <select id="f-series"></select>
-        </label>
-
-        <label class="field field-wide">
-          <span class="field-label">ملاحظة تحت السعر (اختياري)</span>
-          <input type="text" id="f-note" placeholder="مثال: مع ملحق المراجعة والامتحانات">
-        </label>
-
-        <div class="field field-wide">
-          <span class="field-label">الصورة</span>
-          <div class="image-row">
-            <div class="image-preview" id="image-preview"></div>
-            <div class="image-actions">
-              <label class="adm-btn adm-btn-file">
-                اختيار صورة من الجهاز
-                <input type="file" id="f-image" accept="image/*" hidden>
-              </label>
-              <label class="field">
-                <span class="field-label">أو مسار صورة موجودة</span>
-                <input type="text" id="f-image-path" placeholder="assets/img/xxx.jpg">
-              </label>
-              <p class="panel-note">الصورة بتتصغّر تلقائيًا قبل الحفظ.</p>
-            </div>
-          </div>
-        </div>
-
-        <div class="adm-row field-wide">
-          <button type="submit" class="btn-primary" id="btn-save">حفظ المنتج</button>
-          <span class="form-error" id="form-error" hidden></span>
-        </div>
-      </form>
-    </section>
-
-    <p class="adm-foot">
-      الطلبات بتوصلك من أي جهاز، وبتتسجل في قاعدة البيانات على طول.
-    </p>
+  <div class="adm-account" id="adm-account" hidden>
+    <span class="adm-who" id="adm-who"><i class="adm-ico" data-ico="user"></i> <span id="adm-who-mail"></span></span>
+    <button type="button" class="adm-btn sec" id="btn-password"><i class="adm-ico" data-ico="lock"></i><span class="adm-btn-txt">كلمة السر</span></button>
+    <button type="button" class="adm-btn sec" id="btn-logout"><i class="adm-ico" data-ico="logout"></i> تسجيل الخروج</button>
   </div>
 
+  <div id="adm-note" class="adm-flash" hidden></div>
+  <div id="adm-app"></div>
+
 </main>
+
+<div class="adm-drawer" id="adm-drawer" aria-hidden="true">
+  <div class="adm-panel" id="adm-panel" role="dialog" aria-modal="true"></div>
+</div>
 
 <script src="assets/js/data.js"></script>
 <script src="assets/js/orders-api.js"></script>

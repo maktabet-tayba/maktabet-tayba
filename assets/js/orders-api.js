@@ -441,6 +441,46 @@
     });
   }
 
+  function whoAmI() {
+    return Promise.resolve().then(function () {
+      var token = adminToken();
+      if (!token) return { email: '' };
+      return request(sbUrl('/auth/v1/user'), {
+        headers: { apikey: config.supabaseKey, Authorization: 'Bearer ' + token }
+      }).then(function (body) {
+        return { email: (body && body.email) || '' };
+      });
+    });
+  }
+
+  function requestPasswordReset(email, redirectTo) {
+    return Promise.resolve().then(function () {
+      if (!email) fail('اكتب إيميلك الأول.');
+      var url = sbUrl('/auth/v1/recover' + (redirectTo ? '?redirect_to=' + encodeURIComponent(redirectTo) : ''));
+      return request(url, {
+        method: 'POST',
+        headers: sbHeaders(false),
+        body: JSON.stringify({ email: String(email) })
+      }).then(function () {
+        return { ok: true };
+      });
+    });
+  }
+
+  function updatePasswordWithToken(token, newPassword) {
+    return Promise.resolve().then(function () {
+      if (!token) fail('اللينك ده مش شغال أو انتهت صلاحيته. اطلب لينك جديد.');
+      if (!newPassword || String(newPassword).length < 8) fail('كلمة السر لازم 8 حروف على الأقل.');
+      return request(sbUrl('/auth/v1/user'), {
+        method: 'PUT',
+        headers: { apikey: config.supabaseKey, 'Content-Type': 'application/json', Authorization: 'Bearer ' + token },
+        body: JSON.stringify({ password: String(newPassword) })
+      }).then(function () {
+        return { ok: true };
+      });
+    });
+  }
+
   function adapter() {
     if (config.backend === 'supabase') return supabaseAdapter;
     if (config.backend === 'firestore') return firestoreAdapter;
@@ -461,6 +501,10 @@
     updateOrderStatus: function (id, patch) { return adapter().updateOrderStatus(id, patch); },
     signInAdmin: signInAdmin,
     changePassword: changePassword,
+    requestPasswordReset: requestPasswordReset,
+    whoAmI: whoAmI,
+    updatePasswordWithToken: updatePasswordWithToken,
+    adoptSession: function (token) { setAdminToken(token); },
     signOutAdmin: function () { setAdminToken(''); },
     isAdminSignedIn: function () { return !!adminToken(); },
     makeOrderId: makeOrderId,
