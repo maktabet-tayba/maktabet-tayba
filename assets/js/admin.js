@@ -643,6 +643,17 @@
   /* ===== الأحداث ===== */
 
   document.addEventListener('click', function (event) {
+    if (event.target.closest('#btn-forgot')) {
+      var form = $('forgot-form');
+      if (!form) return;
+      form.hidden = false;
+      var loginMail = $('login-email');
+      var field = $('forgot-email');
+      if (loginMail && loginMail.value && field) field.value = loginMail.value.trim();
+      if (field) field.focus();
+      return;
+    }
+
     var tabBtn = event.target.closest('[data-tab]');
     if (tabBtn) {
       state.tab = tabBtn.getAttribute('data-tab');
