@@ -1,14 +1,11 @@
 /* مكتبة طيبة — صفحة إدارة المنتجات
-   التخزين: localStorage (على الجهاز ده بس). التصدير/الاستيراد بملف products.json.
-   القفل هنا شكلي: بيمنع الدخول العابر، ومش حماية حقيقية. */
+   الدخول بإيميل وكلمة سر حساب الأدمن على Supabase. بعد الدخول: الطلبات + المنتجات + تغيير كلمة السر. */
 
 (function () {
   'use strict';
 
   var STORAGE_KEY = 'tabiba_products_v1';
-  var PASSWORD_KEY = 'tabiba_admin_password';
-  var SESSION_KEY = 'tabiba_admin_unlocked';
-  var DEFAULT_PASSWORD = 'tabiba2027';
+  var EMAIL_KEY = 'tabiba_admin_email';
 
   var data = window.SHOP_DATA || { shop: {}, categories: [], series: [], products: [] };
   var categories = data.categories || [];
@@ -18,44 +15,88 @@
   var editingId = null;
   var pendingImage = '';
 
-  /* ===== القفل ===== */
+  /* ===== الدخول ===== */
 
-  function getPassword() {
-    try {
-      return localStorage.getItem(PASSWORD_KEY) || DEFAULT_PASSWORD;
-    } catch (err) {
-      return DEFAULT_PASSWORD;
-    }
+  function signedIn() {
+    var api = window.OrdersAPI;
+    return !!(api && api.isAdminSignedIn && api.isAdminSignedIn());
   }
 
-  function unlock() {
-    document.getElementById('login-panel').hidden = true;
-    document.getElementById('admin-app').hidden = false;
-    boot();
+  function friendlyAuthError(err) {
+    var raw = (err && (err.userMessage || err.message)) || '';
+    var low = raw.toLowerCase();
+    if (low.indexOf('invalid login credentials') >= 0 || low.indexOf('invalid_credentials') >= 0) {
+      return 'الإيميل أو كلمة السر غلط. جرّب تاني.';
+    }
+    if (low.indexOf('email not confirmed') >= 0) {
+      return 'الحساب محتاج تأكيد الإيميل الأول.';
+    }
+    if (low.indexOf('failed to fetch') >= 0 || low.indexOf('networkerror') >= 0) {
+      return 'مش قادر أوصل للنت. اتأكد من الاتصال وجرّب تاني.';
+    }
+    return raw || 'الدخول فشل. جرّب تاني.';
+  }
+
+  function showApp() {
+    var gate = document.getElementById('login-panel');
+    var app = document.getElementById('admin-app');
+    var logout = document.getElementById('btn-logout');
+    if (gate) gate.hidden = true;
+    if (app) app.hidden = false;
+    if (logout) logout.hidden = false;
+  }
+
+  function showGate(message) {
+    var gate = document.getElementById('login-panel');
+    var app = document.getElementById('admin-app');
+    var logout = document.getElementById('btn-logout');
+    if (gate) gate.hidden = false;
+    if (app) app.hidden = true;
+    if (logout) logout.hidden = true;
+    var error = document.getElementById('login-error');
+    if (error) {
+      error.hidden = !message;
+      error.textContent = message || '';
+    }
   }
 
   document.getElementById('login-form').addEventListener('submit', function (event) {
     event.preventDefault();
-    var input = document.getElementById('login-password');
+    var api = window.OrdersAPI;
+    var email = document.getElementById('login-email').value.trim();
+    var pass = document.getElementById('login-password').value;
     var error = document.getElementById('login-error');
-    if (input.value === getPassword()) {
-      try { sessionStorage.setItem(SESSION_KEY, '1'); } catch (err) { /* تجاهل */ }
-      error.hidden = true;
-      input.value = '';
-      unlock();
-    } else {
-      error.hidden = false;
-      input.select();
-    }
+    var submit = document.getElementById('login-submit');
+    if (error) error.hidden = true;
+    if (submit) { submit.disabled = true; submit.textContent = 'بيدخل…'; }
+    api.signInAdmin(email, pass).then(function () {
+      try { sessionStorage.setItem(EMAIL_KEY, email); } catch (err) { /* تجاهل */ }
+      document.getElementById('login-password').value = '';
+      if (submit) { submit.disabled = false; submit.textContent = 'دخول'; }
+      showApp();
+      boot();
+    }).catch(function (err) {
+      if (submit) { submit.disabled = false; submit.textContent = 'دخول'; }
+      if (error) {
+        error.textContent = friendlyAuthError(err);
+        error.hidden = false;
+      }
+    });
   });
 
-  var already = false;
-  try { already = sessionStorage.getItem(SESSION_KEY) === '1'; } catch (err) { already = false; }
-  if (already) {
-    unlock();
-  } else {
-    document.getElementById('login-password').focus();
-  }
+  (function start() {
+    var savedEmail = '';
+    try { savedEmail = sessionStorage.getItem(EMAIL_KEY) || ''; } catch (err) { savedEmail = ''; }
+    var emailInput = document.getElementById('login-email');
+    if (emailInput && savedEmail) emailInput.value = savedEmail;
+    if (signedIn()) {
+      showApp();
+      boot();
+    } else {
+      showGate('');
+      if (emailInput) emailInput.focus();
+    }
+  })();
 
   /* ===== التحميل والحفظ ===== */
 
@@ -128,9 +169,9 @@
     if (!node) return;
     var api = window.OrdersAPI;
     var email = '';
-    try { email = sessionStorage.getItem('tabiba_admin_email') || ''; } catch (err) { email = ''; }
+    try { email = sessionStorage.getItem(EMAIL_KEY) || ''; } catch (err) { email = ''; }
     if (api && api.backendName() === 'supabase') {
-      node.textContent = email ? email : 'مش داخل بحساب الأدمن';
+      node.textContent = email || 'مش داخل';
     } else {
       node.textContent = 'نسخة محلية';
     }
@@ -170,24 +211,6 @@
     });
 
     document.getElementById('btn-export').addEventListener('click', exportJson);
-
-    document.getElementById('file-import').addEventListener('change', importJson);
-
-    document.getElementById('btn-password').addEventListener('click', function () {
-      var next = prompt('كلمة السر الجديدة (على الأقل 4 حروف):');
-      if (next === null) return;
-      next = next.trim();
-      if (next.length < 4) {
-        alert('كلمة السر قصيرة.');
-        return;
-      }
-      try {
-        localStorage.setItem(PASSWORD_KEY, next);
-        alert('تم تغيير كلمة السر على الجهاز ده.');
-      } catch (err) {
-        alert('مش قادر أحفظ كلمة السر على المتصفح ده.');
-      }
-    });
 
     document.getElementById('btn-reset').addEventListener('click', function () {
       if (!confirm('هترجع لكل المنتجات الأصلية والغي كل التعديلات المحفوظة. نكمل؟')) return;
@@ -509,36 +532,11 @@
         ? 'الطلبات بتتسجل على الجهاز ده بس (localStorage). عشان الطلبات توصلك من أي جهاز لازم نوصّل قاعدة بيانات.'
         : 'الطلبات جاية من قاعدة البيانات.';
     }
-    var loginForm = document.getElementById('orders-login');
-    if (loginForm) {
-      loginForm.addEventListener('submit', function (event) {
-        event.preventDefault();
-        var error = document.getElementById('orders-login-error');
-        if (error) error.hidden = true;
-        api.signInAdmin(
-          document.getElementById('orders-email').value.trim(),
-          document.getElementById('orders-password').value
-        ).then(function () {
-          loginForm.hidden = true;
-          document.getElementById('orders-password').value = '';
-          try { sessionStorage.setItem('tabiba_admin_email', document.getElementById('orders-email').value.trim()); } catch (err) { /* تجاهل */ }
-          paintAdminEmail();
-          refreshOrders();
-        }).catch(function (err) {
-          if (error) {
-            error.textContent = (err && (err.userMessage || err.message)) || 'الدخول فشل.';
-            error.hidden = false;
-          }
-        });
-      });
-    }
 
-    var logout = document.getElementById('btn-logout');
-    if (logout) {
+    var logout = document.getElementById('btn-logout');    if (logout) {
       logout.addEventListener('click', function () {
         if (window.OrdersAPI) window.OrdersAPI.signOutAdmin();
-        try { sessionStorage.removeItem('tabiba_admin_email'); } catch (err) { /* تجاهل */ }
-        try { sessionStorage.removeItem('tabiba_admin_unlocked'); } catch (err) { /* ignore */ }
+        try { sessionStorage.removeItem(EMAIL_KEY); } catch (err) { /* تجاهل */ }
         location.reload();
       });
     }
@@ -577,16 +575,12 @@
   function refreshOrders() {
     var api = window.OrdersAPI;
     if (!api) return;
-    var loginForm = document.getElementById('orders-login');
-    if (loginForm && api.backendName() === 'supabase' && !api.isAdminSignedIn()) {
-      loginForm.hidden = false;
+    if (!signedIn()) {
       var tbody0 = document.getElementById('orders-rows');
       if (tbody0) tbody0.textContent = '';
-      var empty0 = document.getElementById('orders-empty');
-      if (empty0) { empty0.hidden = false; empty0.textContent = 'سجّل دخول الأدمن عشان تشوف الطلبات.'; }
+      showGate('');
       return;
     }
-    if (loginForm) loginForm.hidden = true;
     var pwRow = document.getElementById('password-form');
     if (pwRow && api.backendName() === 'supabase') pwRow.hidden = false;
     api.listOrders().then(function (list) {

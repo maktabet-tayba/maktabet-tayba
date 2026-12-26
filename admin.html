@@ -20,25 +20,29 @@
     </div>
     <div class="adm-top-actions">
       <a class="adm-ghost" href="index.html">المتجر</a>
-      <button type="button" class="adm-ghost" id="btn-logout">خروج</button>
+      <button type="button" class="adm-ghost" id="btn-logout" hidden>خروج</button>
     </div>
   </div>
 </header>
 
 <main class="adm-main">
 
-  <!-- قفل الدخول -->
+  <!-- دخول الأدمن -->
   <section class="adm-card adm-gate" id="login-panel">
-    <h2 class="adm-card-title">دخول اللوحة</h2>
-    <p class="adm-note">القفل ده شكلي بيمنع الفضولي على الجهاز، ومش حماية حقيقية — أي حد يفتح الملفات يقدر يشوفها. حماية الطلبات نفسها من Supabase.</p>
-    <form id="login-form" class="adm-row">
-      <label class="field field-grow">
+    <h2 class="adm-card-title">دخول الأدمن</h2>
+    <p class="adm-note">اكتب إيميلك وكلمة السر عشان تدخل على الطلبات والمنتجات.</p>
+    <form id="login-form" class="adm-gate-form">
+      <label class="field">
+        <span class="field-label">الإيميل</span>
+        <input type="email" id="login-email" autocomplete="username" placeholder="you@example.com" required>
+      </label>
+      <label class="field">
         <span class="field-label">كلمة السر</span>
         <input type="password" id="login-password" autocomplete="current-password" required>
       </label>
-      <button type="submit" class="btn-primary">دخول</button>
+      <button type="submit" class="btn-primary" id="login-submit">دخول</button>
     </form>
-    <p class="form-error" id="login-error" hidden>كلمة السر غلط. جرّب تاني.</p>
+    <p class="form-error" id="login-error" hidden></p>
   </section>
 
   <!-- اللوحة -->
@@ -64,19 +68,6 @@
             <button type="button" class="adm-btn" id="btn-orders-export">تصدير</button>
           </div>
         </div>
-
-        <form class="adm-row adm-login-row" id="orders-login" hidden>
-          <label class="field field-grow">
-            <span class="field-label">إيميل الأدمن</span>
-            <input type="email" id="orders-email" autocomplete="username" placeholder="admin@…">
-          </label>
-          <label class="field field-grow">
-            <span class="field-label">كلمة السر</span>
-            <input type="password" id="orders-password" autocomplete="current-password">
-          </label>
-          <button type="submit" class="btn-primary">دخول</button>
-        </form>
-        <p class="form-error" id="orders-login-error" hidden></p>
 
         <form class="adm-row adm-pw-row" id="password-form" hidden>
           <label class="field field-grow">
@@ -112,7 +103,6 @@
               <input type="file" id="file-import" accept="application/json,.json" hidden>
             </label>
             <button type="button" class="adm-btn adm-btn-danger" id="btn-reset">رجوع للأصل</button>
-            <button type="button" class="adm-btn" id="btn-password">تغيير كلمة السر</button>
           </div>
         </div>
 
@@ -205,7 +195,7 @@
     </section>
 
     <p class="adm-foot">
-      تعديلات المنتجات بتتحفظ في متصفح الجهاز ده بس (localStorage). الطلبات بتتسجل في قاعدة بيانات Supabase وتوصل من أي جهاز.
+      الطلبات بتوصلك من أي جهاز، وبتتسجل في قاعدة البيانات على طول.
     </p>
   </div>
 

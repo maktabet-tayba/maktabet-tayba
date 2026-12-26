@@ -138,6 +138,12 @@
 
 .adm-gate { max-width: 460px; margin: 20px auto; }
 
+/* ===== شاشة الدخول ===== */
+.adm-gate-form { display: grid; gap: 10px; margin-top: 12px; }
+.adm-gate-form .btn-primary { width: 100%; padding: 11px 16px; font-size: 14px; }
+.adm-gate .form-error { margin-top: 8px; }
+
+
 .adm-card-head {
   display: flex;
   align-items: flex-start;
