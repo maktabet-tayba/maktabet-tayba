@@ -1,0 +1,471 @@
+/* مكتبة طيبة — طبقة بيانات الطلبات (Orders API)
+   ------------------------------------------------------------------
+   الواجهة اللي بقية الكود بيستخدمها (ومش بيتغير لو الباك-إند اتغير):
+     OrdersAPI.createOrder({ customer: {name, phone, address, notes}, items: [{id,name,price,qty}] })
+     OrdersAPI.listOrders()
+     OrdersAPI.updateOrderStatus(orderId, { read: true }) أو { done: true }
+     OrdersAPI.configure({ backend: 'firestore', projectId: '...', apiKey: '...' })
+     OrdersAPI.signInAdmin(email, password) / signOutAdmin() / isAdminSignedIn()
+     OrdersAPI.backendName()
+
+   الباك-إند الحالي: local (localStorage) — الطلبات بتتسجل على نفس الجهاز بس.
+   الباك-إند التاني: firestore — جاهز للتشغيل بعد ما نعمل مشروع Firebase،
+   من غير ما نلمس index.html ولا admin.html ولا shop.js ولا admin.js.
+   (كود firestore متكتب على واجهة REST بتاعة جوجل، من غير أي مكتبة خارجية،
+   لكنه متجربش لسه لأن مفيش مشروع Firebase لحد دلوقتي.)
+   ------------------------------------------------------------------ */
+
+(function (global) {
+  'use strict';
+
+  var ORDERS_KEY = 'tabiba_orders_v1';
+  var TOKEN_KEY = 'tabiba_admin_token';
+  var COLLECTION = 'orders';
+
+  var config = {
+    backend: 'supabase',                 // 'supabase' | 'local'
+    supabaseUrl: 'https://dvtlfmimhgmmsvufnbem.supabase.co',
+    supabaseKey: 'sb_publishable_OJlTiAOI_tCetsppl99NxQ_q-AzU2wa',
+    table: 'orders'
+  };
+
+  /* ===== أدوات عامة ===== */
+
+  function pad(value, size) {
+    var text = String(value);
+    while (text.length < size) text = '0' + text;
+    return text;
+  }
+
+  function dayStamp(date) {
+    return String(date.getFullYear()).slice(2) + pad(date.getMonth() + 1, 2) + pad(date.getDate(), 2);
+  }
+
+  function makeOrderId(existing) {
+    var stamp = 'T-' + dayStamp(new Date()) + '-';
+    var max = 0;
+    (existing || []).forEach(function (order) {
+      if (!order || typeof order.id !== 'string' || order.id.indexOf(stamp) !== 0) return;
+      var n = parseInt(order.id.slice(stamp.length), 10);
+      if (isFinite(n) && n > max) max = n;
+    });
+    return stamp + pad(max + 1, 3);
+  }
+
+  function text(value, max) {
+    return String(value == null ? '' : value).replace(/\s+/g, ' ').trim().slice(0, max);
+  }
+
+  function digits(value) {
+    return String(value == null ? '' : value).replace(/[^0-9]/g, '');
+  }
+
+  function fail(message) {
+    var error = new Error(message);
+    error.userMessage = message;
+    throw error;
+  }
+
+  // يبني طلب نضيف من مدخلات الفورم، ويتحقق من البيانات
+  function buildOrder(input, existing) {
+    input = input || {};
+    var customer = input.customer || {};
+
+    var name = text(customer.name, 80);
+    var phone = digits(customer.phone);
+    var address = text(customer.address, 300);
+    var notes = text(customer.notes, 500);
+
+    if (name.length < 3) fail('اكتب اسمك بالكامل.');
+    if (phone.length < 10) fail('اكتب رقم موبايل صحيح (11 رقم).');
+    if (address.length < 8) fail('اكتب العنوان بالتفصيل (المحافظة والحي والشارع).');
+
+    var items = (input.items || []).map(function (item) {
+      return {
+        id: String(item.id || ''),
+        name: text(item.name, 200),
+        price: Math.max(0, Math.round(Number(item.price) || 0)),
+        qty: Math.max(1, Math.min(99, Math.round(Number(item.qty) || 1)))
+      };
+    }).filter(function (item) {
+      return item.name && item.qty > 0;
+    });
+
+    if (!items.length) fail('السلة فاضية، ضيف منتج الأول.');
+
+    var total = items.reduce(function (sum, item) {
+      return sum + item.price * item.qty;
+    }, 0);
+
+    return {
+      id: makeOrderId(existing),
+      createdAt: new Date().toISOString(),
+      customer: { name: name, phone: phone, address: address, notes: notes },
+      items: items,
+      total: total,
+      status: { read: false, done: false }
+    };
+  }
+
+  /* ===== الباك-إند المحلي ===== */
+
+  function readLocal() {
+    try {
+      var raw = global.localStorage.getItem(ORDERS_KEY);
+      if (raw) {
+        var parsed = JSON.parse(raw);
+        if (Array.isArray(parsed)) return parsed;
+      }
+    } catch (err) { /* تجاهل */ }
+    return [];
+  }
+
+  function writeLocal(list) {
+    try {
+      global.localStorage.setItem(ORDERS_KEY, JSON.stringify(list));
+    } catch (err) {
+      fail('مساحة المتصفح اتملت، مش قادر أسجل الطلب. جرّب تمسح بيانات قديمة.');
+    }
+  }
+
+  function byNewest(a, b) {
+    return String(b.createdAt || '').localeCompare(String(a.createdAt || ''));
+  }
+
+  var localAdapter = {
+    name: 'local',
+    createOrder: function (input) {
+      return new Promise(function (resolve) {
+        var list = readLocal();
+        var order = buildOrder(input, list);
+        list.push(order);
+        writeLocal(list);
+        resolve(order);
+      });
+    },
+    listOrders: function () {
+      return new Promise(function (resolve) {
+        resolve(readLocal().slice().sort(byNewest));
+      });
+    },
+    updateOrderStatus: function (id, patch) {
+      return new Promise(function (resolve) {
+        var list = readLocal();
+        var found = null;
+        list = list.map(function (order) {
+          if (order.id !== id) return order;
+          found = {
+            id: order.id,
+            createdAt: order.createdAt,
+            customer: order.customer,
+            items: order.items,
+            total: order.total,
+            status: {
+              read: patch && patch.read != null ? !!patch.read : !!(order.status && order.status.read),
+              done: patch && patch.done != null ? !!patch.done : !!(order.status && order.status.done),
+              cancelled: patch && patch.cancelled != null ? !!patch.cancelled : !!(order.status && order.status.cancelled)
+            }
+          };
+          return found;
+        });
+        if (!found) fail('الطلب ده مش موجود على الجهاز ده.');
+        writeLocal(list);
+        resolve(found);
+      });
+    }
+  };
+
+  /* ===== الباك-إند على Firestore (REST، من غير مكتبات) ===== */
+
+  function adminToken() {
+    try { return global.sessionStorage.getItem(TOKEN_KEY) || ''; } catch (err) { return ''; }
+  }
+
+  function setAdminToken(token) {
+    try {
+      if (token) global.sessionStorage.setItem(TOKEN_KEY, token);
+      else global.sessionStorage.removeItem(TOKEN_KEY);
+    } catch (err) { /* تجاهل */ }
+  }
+
+  function firestoreUrl(path) {
+    if (!config.projectId) fail('مشروع Firebase مش متظبط: projectId ناقص.');
+    return 'https://firestore.googleapis.com/v1/projects/' + encodeURIComponent(config.projectId) +
+      '/databases/(default)/documents/' + (path || COLLECTION);
+  }
+
+  function withKey(url) {
+    if (!config.apiKey) fail('مفتاح المشروع (apiKey) ناقص.');
+    return url + (url.indexOf('?') === -1 ? '?' : '&') + 'key=' + encodeURIComponent(config.apiKey);
+  }
+
+  function toValue(value) {
+    if (value === null || value === undefined) return { nullValue: null };
+    if (typeof value === 'number') return { doubleValue: value };
+    if (typeof value === 'boolean') return { booleanValue: value };
+    if (Array.isArray(value)) return { arrayValue: { values: value.map(toValue) } };
+    if (typeof value === 'object') return { mapValue: { fields: toFields(value) } };
+    return { stringValue: String(value) };
+  }
+
+  function toFields(object) {
+    var fields = {};
+    Object.keys(object || {}).forEach(function (key) {
+      fields[key] = toValue(object[key]);
+    });
+    return fields;
+  }
+
+  function fromValue(value) {
+    if (!value) return null;
+    if ('stringValue' in value) return value.stringValue;
+    if ('doubleValue' in value) return Number(value.doubleValue);
+    if ('integerValue' in value) return Number(value.integerValue);
+    if ('booleanValue' in value) return !!value.booleanValue;
+    if ('nullValue' in value) return null;
+    if ('timestampValue' in value) return value.timestampValue;
+    if ('arrayValue' in value) return (value.arrayValue.values || []).map(fromValue);
+    if ('mapValue' in value) return fromFields(value.mapValue.fields);
+    return null;
+  }
+
+  function fromFields(fields) {
+    var out = {};
+    Object.keys(fields || {}).forEach(function (key) {
+      out[key] = fromValue(fields[key]);
+    });
+    return out;
+  }
+
+  function request(url, options) {
+    return global.fetch(url, options).then(function (response) {
+      return response.text().then(function (body) {
+        var parsed = null;
+        try { parsed = body ? JSON.parse(body) : null; } catch (err) { parsed = null; }
+        if (!response.ok) {
+          var message = (parsed && ((parsed.error && parsed.error.message) || parsed.msg ||
+            parsed.message || parsed.error_description || parsed.error_code)) || ('HTTP ' + response.status);
+          fail('مش قادر أوصل لقاعدة البيانات: ' + message);
+        }
+        return parsed;
+      });
+    });
+  }
+
+  var firestoreAdapter = {
+    name: 'firestore',
+    createOrder: function (input) {
+      return Promise.resolve().then(function () {
+        var order = buildOrder(input, []);
+        return request(withKey(firestoreUrl() + '?documentId=' + encodeURIComponent(order.id)), {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ fields: toFields(order) })
+        }).then(function () {
+          return order;
+        });
+      });
+    },
+    listOrders: function () {
+      return Promise.resolve().then(function () {
+        var token = adminToken();
+        if (!token) fail('محتاج تسجيل دخول الأدمن الأول عشان تشوف الطلبات.');
+        return request(withKey(firestoreUrl() + '?pageSize=300&orderBy=createdAt%20desc'), {
+          headers: { Authorization: 'Bearer ' + token }
+        }).then(function (body) {
+          var docs = (body && body.documents) || [];
+          return docs.map(function (doc) {
+            var order = fromFields(doc.fields);
+            if (!order.id) order.id = String(doc.name || '').split('/').pop();
+            return order;
+          }).sort(byNewest);
+        });
+      });
+    },
+    updateOrderStatus: function (id, patch) {
+      return Promise.resolve().then(function () {
+        var token = adminToken();
+        if (!token) fail('محتاج تسجيل دخول الأدمن الأول.');
+        var mask = [];
+        var fields = { status: { mapValue: { fields: {} } } };
+        if (patch && patch.read != null) {
+          mask.push('status.read');
+          fields.status.mapValue.fields.read = { booleanValue: !!patch.read };
+        }
+        if (patch && patch.done != null) {
+          mask.push('status.done');
+          fields.status.mapValue.fields.done = { booleanValue: !!patch.done };
+        }
+        var query = mask.map(function (field) { return 'updateMask.fieldPaths=' + encodeURIComponent(field); }).join('&');
+        return request(withKey(firestoreUrl() + '/' + encodeURIComponent(id) + '?' + query), {
+          method: 'PATCH',
+          headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + token },
+          body: JSON.stringify({ fields: fields })
+        }).then(function (doc) {
+          var order = fromFields(doc && doc.fields);
+          if (!order.id) order.id = id;
+          return order;
+        });
+      });
+    }
+  };
+
+  /* ===== تسجيل دخول الأدمن (Firebase Auth REST) ===== */
+
+  function signInAdmin(email, password) {
+    if (config.backend === 'supabase') {
+      return sbSignIn(email, password);
+    }
+    if (config.backend !== 'firestore') {
+      return Promise.resolve({ skipped: true });
+    }
+    return Promise.resolve().then(function () {
+      if (!config.apiKey) fail('مفتاح المشروع (apiKey) ناقص.');
+      return request('https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword?key=' +
+        encodeURIComponent(config.apiKey), {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email: email, password: password, returnSecureToken: true })
+      }).then(function (body) {
+        if (!body || !body.idToken) fail('تسجيل الدخول فشل.');
+        setAdminToken(body.idToken);
+        return body;
+      });
+    });
+  }
+
+  /* ===== الباك-إند على Supabase (REST، من غير مكتبات) ===== */
+
+  function sbUrl(path) {
+    if (!config.supabaseUrl) fail('عنوان مشروع Supabase ناقص.');
+    return config.supabaseUrl.replace(/\/$/, '') + path;
+  }
+
+  function sbHeaders(withAuth) {
+    var headers = { apikey: config.supabaseKey, 'Content-Type': 'application/json' };
+    var token = adminToken();
+    if (withAuth && token) headers.Authorization = 'Bearer ' + token;
+    return headers;
+  }
+
+  function rowToOrder(row) {
+    return {
+      id: row.id,
+      createdAt: row.created_at,
+      customer: row.customer || {},
+      items: row.items || [],
+      total: Number(row.total) || 0,
+      status: row.status || { read: false, done: false }
+    };
+  }
+
+  function sbSignIn(email, password) {
+    return request(sbUrl('/auth/v1/token?grant_type=password'), {
+      method: 'POST',
+      headers: sbHeaders(false),
+      body: JSON.stringify({ email: email, password: password })
+    }).then(function (body) {
+      if (!body || !body.access_token) fail('تسجيل الدخول فشل.');
+      setAdminToken(body.access_token);
+      return body;
+    });
+  }
+
+  var supabaseAdapter = {
+    name: 'supabase',
+    createOrder: function (input) {
+      return Promise.resolve().then(function () {
+        var order = buildOrder(input, []);
+        return request(sbUrl('/rest/v1/' + config.table), {
+          method: 'POST',
+          headers: Object.assign(sbHeaders(false), { Prefer: 'return=minimal' }),
+          body: JSON.stringify({
+            id: order.id,
+            customer: order.customer,
+            items: order.items,
+            total: order.total,
+            status: order.status
+          })
+        }).then(function () {
+          return order;
+        });
+      });
+    },
+    listOrders: function () {
+      return Promise.resolve().then(function () {
+        if (!adminToken()) fail('محتاج تسجيل دخول الأدمن الأول عشان تشوف الطلبات.');
+        return request(sbUrl('/rest/v1/' + config.table + '?select=*&order=created_at.desc&limit=300'), {
+          headers: sbHeaders(true)
+        }).then(function (rows) {
+          return (rows || []).map(rowToOrder);
+        });
+      });
+    },
+    updateOrderStatus: function (id, patch) {
+      return Promise.resolve().then(function () {
+        if (!adminToken()) fail('محتاج تسجيل دخول الأدمن الأول.');
+        return request(sbUrl('/rest/v1/' + config.table + '?id=eq.' + encodeURIComponent(id) + '&select=status'), {
+          headers: sbHeaders(true)
+        }).then(function (rows) {
+          var current = (rows && rows[0] && rows[0].status) || { read: false, done: false };
+          var next = {
+            read: patch && patch.read != null ? !!patch.read : !!current.read,
+            done: patch && patch.done != null ? !!patch.done : !!current.done,
+            cancelled: patch && patch.cancelled != null ? !!patch.cancelled : !!current.cancelled
+          };
+          return request(sbUrl('/rest/v1/' + config.table + '?id=eq.' + encodeURIComponent(id)), {
+            method: 'PATCH',
+            headers: Object.assign(sbHeaders(true), { Prefer: 'return=representation' }),
+            body: JSON.stringify({ status: next })
+          }).then(function (updated) {
+            var row = (updated && updated[0]) || null;
+            return row ? rowToOrder(row) : { id: id, status: next };
+          });
+        });
+      });
+    }
+  };
+
+  function changePassword(newPassword) {
+    return Promise.resolve().then(function () {
+      var token = adminToken();
+      if (!token) fail('محتاج تسجيل دخول الأدمن الأول.');
+      if (!newPassword || String(newPassword).length < 8) fail('كلمة السر لازم 8 حروف على الأقل.');
+      return request(sbUrl('/auth/v1/user'), {
+        method: 'PUT',
+        headers: { apikey: config.supabaseKey, 'Content-Type': 'application/json', Authorization: 'Bearer ' + token },
+        body: JSON.stringify({ password: String(newPassword) })
+      }).then(function () {
+        return { ok: true };
+      });
+    });
+  }
+
+  function adapter() {
+    if (config.backend === 'supabase') return supabaseAdapter;
+    if (config.backend === 'firestore') return firestoreAdapter;
+    return localAdapter;
+  }
+
+  /* ===== الواجهة ===== */
+
+  var OrdersAPI = {
+    configure: function (next) {
+      if (!next) return config;
+      Object.keys(next).forEach(function (key) { config[key] = next[key]; });
+      return config;
+    },
+    backendName: function () { return adapter().name; },
+    createOrder: function (input) { return adapter().createOrder(input); },
+    listOrders: function () { return adapter().listOrders(); },
+    updateOrderStatus: function (id, patch) { return adapter().updateOrderStatus(id, patch); },
+    signInAdmin: signInAdmin,
+    changePassword: changePassword,
+    signOutAdmin: function () { setAdminToken(''); },
+    isAdminSignedIn: function () { return !!adminToken(); },
+    makeOrderId: makeOrderId,
+    buildOrder: buildOrder
+  };
+
+  global.OrdersAPI = OrdersAPI;
+})(window);

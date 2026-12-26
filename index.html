@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مكتبة طيبة - أدوات مكتبية وأدوات منزلية</title>
+<meta name="description" content="مكتبة طيبة - كتب ومذكرات دراسية وأدوات مكتبية في مدينة العبور. اطلب من الموقع، والشحن متاح لجميع أنحاء الجمهورية.">
+<link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">م</span>
+      <div>
+        <h1 class="brand-name" id="shop-name">مكتبة طيبة</h1>
+        <p class="brand-tag" id="shop-tagline">أدوات مكتبية وأدوات منزلية</p>
+      </div>
+    </div>
+    <div class="header-actions">
+      <button type="button" class="cart-open" id="cart-open" aria-label="السلة">
+        <svg class="cart-ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="9" cy="20" r="1.4"></circle>
+          <circle cx="18" cy="20" r="1.4"></circle>
+          <path d="M2 3h2.2l2.4 11.2a2 2 0 0 0 2 1.6h8.4a2 2 0 0 0 2-1.6L21 7H6"></path>
+        </svg>
+        <span class="cart-open-label">السلة</span>
+        <span class="cart-count" id="cart-count" hidden>0</span>
+      </button>
+      <a class="header-call" id="header-call" href="tel:01067785130">
+        <span class="header-call-label">اتصل بينا</span>
+        <span class="header-call-number" id="header-phone">01067785130</span>
+      </a>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- سلايد ثابت في أول الصفحة -->
+  <section class="shipping-slide" aria-label="الشحن والتوصيل">
+    <img src="assets/img/shipping-banner.jpg" alt="مكتبة طيبة - الشحن والتوصيل متاح لجميع أنحاء الجمهورية، والأوردرات تليفونيًا" width="928" height="1238">
+    <div class="shipping-copy">
+      <p class="shipping-title" id="shipping-title">الشحن والتوصيل متاح لجميع أنحاء الجمهورية</p>
+      <p class="shipping-note">اختار الكتاب، ضيفه للسلة، وكمّل الطلب من هنا.</p>
+      <p class="shipping-address" id="shipping-address">مدينة العبور - الحي الأول - محطة القرن - أياد مول - محور السادات</p>
+      <a class="shipping-cta" href="#catalog">اتفرج على المنتجات واطلب</a>
+    </div>
+  </section>
+
+  <!-- البحث والفلتر -->
+  <section class="controls" aria-label="البحث والتصنيف">
+    <div class="search-box">
+      <label class="visually-hidden" for="search">دوّر على كتاب أو منتج</label>
+      <input id="search" type="search" inputmode="search" autocomplete="off"
+             placeholder="دوّر على كتاب أو مادة أو صف…" aria-describedby="result-count">
+      <button type="button" class="search-clear" id="search-clear" hidden aria-label="مسح البحث">×</button>
+    </div>
+    <div class="filter-row">
+      <label class="visually-hidden" for="series-filter">فلتر بالسلسلة</label>
+      <select id="series-filter">
+        <option value="">كل السلاسل</option>
+      </select>
+      <div class="tabs" id="category-tabs" role="tablist" aria-label="الأقسام"></div>
+    </div>
+    <p class="result-count" id="result-count" aria-live="polite"></p>
+  </section>
+
+  <div id="catalog"></div>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <h2 class="footer-title" id="footer-shop">مكتبة طيبة</h2>
+    <p class="footer-line" id="footer-address">مدينة العبور - الحي الأول - محطة القرن - أياد مول - محور السادات</p>
+    <p class="footer-line" id="footer-phones">01067785130 - 01097768970 - 01067785710 - 01093465899</p>
+    <p class="footer-note">الطلب بيتم من الموقع، ومفيش دفع أونلاين — بنأكد الطلب بالتليفون.</p>
+    <p class="footer-admin"><a href="admin.html">صفحة إدارة المنتجات والطلبات</a></p>
+  </div>
+</footer>
+
+<!-- السلة -->
+<div class="cart-overlay" id="cart-overlay" hidden></div>
+
+<aside class="cart-drawer" id="cart-drawer" role="dialog" aria-modal="true" aria-label="سلة الطلبات" hidden>
+  <div class="cart-head">
+    <h2 class="cart-title">سلة الطلبات <span class="cart-lines-count" id="cart-lines-count"></span></h2>
+    <button type="button" class="cart-close" id="cart-close" aria-label="قفل السلة">×</button>
+  </div>
+
+  <div class="cart-body" id="cart-body">
+    <div class="cart-items" id="cart-items"></div>
+    <p class="cart-empty" id="cart-empty">السلة فاضية. اختار منتج من المتجر وضيفه.</p>
+
+    <div class="cart-summary" id="cart-summary" hidden>
+      <div class="cart-total">
+        <span>إجمالي الطلب</span>
+        <b id="cart-total">0 ج.م</b>
+      </div>
+    </div>
+
+    <form class="order-form" id="order-form" hidden>
+      <h3 class="order-form-title">بيانات التوصيل</h3>
+
+      <label class="field">
+        <span class="field-label">الاسم</span>
+        <input type="text" id="order-name" autocomplete="name" required placeholder="اسمك بالكامل">
+      </label>
+
+      <label class="field">
+        <span class="field-label">الموبايل</span>
+        <input type="tel" id="order-phone" inputmode="tel" autocomplete="tel" required placeholder="01xxxxxxxxx">
+      </label>
+
+      <label class="field">
+        <span class="field-label">العنوان</span>
+        <textarea id="order-address" rows="3" required placeholder="المحافظة - المدينة - الحي - الشارع - رقم العمارة"></textarea>
+      </label>
+
+      <label class="field">
+        <span class="field-label">ملاحظات (اختياري)</span>
+        <textarea id="order-notes" rows="2" placeholder="مثال: بعد العصر، أو أي تفاصيل تانية"></textarea>
+      </label>
+
+      <p class="form-error" id="order-error" hidden></p>
+
+      <button type="submit" class="btn-send" id="order-submit">أرسل الطلب</button>
+
+      <p class="cart-note" id="backend-note" hidden>الطلب بيتسجل على الجهاز ده بس لحد ما نوصّل قاعدة البيانات.</p>
+    </form>
+  </div>
+
+  <div class="order-done" id="order-done" hidden>
+    <div class="done-check" aria-hidden="true">✓</div>
+    <h3 class="done-title">تم تسجيل طلبك</h3>
+    <p class="done-line">رقم الطلب: <b id="order-number">—</b></p>
+    <p class="done-line">الإجمالي: <b id="order-total-done">—</b></p>
+    <p class="done-note">هنكلمك على الموبايل لتأكيد الطلب والتوصيل.</p>
+    <button type="button" class="btn-send" id="order-done-close">تمام، كمّل تسوق</button>
+  </div>
+</aside>
+
+<div class="toast" id="toast" hidden></div>
+
+<script src="assets/js/data.js"></script>
+<script src="assets/js/orders-api.js"></script>
+<script src="assets/js/shop.js"></script>
+</body>
+</html>
