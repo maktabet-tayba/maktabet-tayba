@@ -830,6 +830,14 @@
         api.adoptSession(state.recovery);
         state.recovery = '';
         try { history.replaceState(null, '', location.pathname); } catch (err) { /* تجاهل */ }
+        /* بعد تغيير الباسورد بنعمل دخول كامل بالباسورد الجديد عشان الجلسة تفضل محفوظة
+           وبتتجدد لوحدها (توكن الاستعادة بيخلص بسرعة). */
+        return api.whoAmI().then(function (me) {
+          if (!me || !me.email) return null;
+          session(EMAIL_KEY, me.email);
+          return api.signInAdmin(me.email, p1).catch(function () { return null; });
+        }).catch(function () { return null; });
+      }).then(function () {
         paintAccount();
         state.tab = 'stats';
         renderApp();

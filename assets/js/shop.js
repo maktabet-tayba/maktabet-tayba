@@ -298,6 +298,8 @@
     });
   }
 
+  var eagerCards = 0;
+
   function card(product) {
     var article = el('article', 'card');
 
@@ -305,8 +307,11 @@
     var img = document.createElement('img');
     img.src = product.image || '';
     img.alt = product.name || '';
-    img.loading = 'lazy';
+    /* أول صف بيتحمل على طول، والباقي لما العميل ينزل ليه */
+    img.loading = eagerCards < 4 ? 'eager' : 'lazy';
     img.decoding = 'async';
+    if (eagerCards < 4) img.setAttribute('fetchpriority', 'high');
+    eagerCards += 1;
     media.appendChild(img);
 
     var percent = discountPercent(product.price, product.oldPrice);

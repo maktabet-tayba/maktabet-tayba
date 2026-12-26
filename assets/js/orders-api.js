@@ -173,15 +173,70 @@
 
   /* ===== الباك-إند على Firestore (REST، من غير مكتبات) ===== */
 
+  /* جلسة الأدمن بتتحفظ في localStorage (مش sessionStorage) عشان تفضل بعد ما الصفحة تقفل،
+     وبتحتفظ بالـ refresh_token عشان تتجدد لوحدها من غير شاشة دخول. */
+  var SESSION_KEY = 'tabiba_admin_session';
+
+  function readSession() {
+    try {
+      var raw = global.localStorage.getItem(SESSION_KEY);
+      return raw ? JSON.parse(raw) : null;
+    } catch (err) { return null; }
+  }
+
+  function writeSession(session) {
+    try {
+      if (session && (session.access_token || session.refresh_token)) {
+        global.localStorage.setItem(SESSION_KEY, JSON.stringify(session));
+      } else {
+        global.localStorage.removeItem(SESSION_KEY);
+      }
+    } catch (err) { /* تجاهل */ }
+  }
+
   function adminToken() {
-    try { return global.sessionStorage.getItem(TOKEN_KEY) || ''; } catch (err) { return ''; }
+    var session = readSession();
+    return (session && session.access_token) || '';
   }
 
   function setAdminToken(token) {
-    try {
-      if (token) global.sessionStorage.setItem(TOKEN_KEY, token);
-      else global.sessionStorage.removeItem(TOKEN_KEY);
-    } catch (err) { /* تجاهل */ }
+    if (!token) { writeSession(null); return; }
+    writeSession({ access_token: token, refresh_token: '', expires_at: Date.now() + 3600 * 1000 });
+  }
+
+  function storeAuth(body) {
+    if (!body || !body.access_token) return;
+    writeSession({
+      access_token: body.access_token,
+      refresh_token: body.refresh_token || '',
+      expires_at: Date.now() + (Number(body.expires_in) || 3600) * 1000
+    });
+  }
+
+  /* بيرجّع توكن صالح، ويجدده لو انتهى أو قرب ينتهي. */
+  function ensureToken() {
+    var session = readSession();
+    if (!session || (!session.access_token && !session.refresh_token)) return Promise.resolve('');
+    if (session.access_token && session.expires_at && session.expires_at > Date.now() + 60000) {
+      return Promise.resolve(session.access_token);
+    }
+    if (!session.refresh_token) return Promise.resolve(session.access_token || '');
+    return request(sbUrl('/auth/v1/token?grant_type=refresh_token'), {
+      method: 'POST',
+      headers: { apikey: config.supabaseKey, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ refresh_token: session.refresh_token })
+    }).then(function (body) {
+      if (!body || !body.access_token) { writeSession(null); return ''; }
+      writeSession({
+        access_token: body.access_token,
+        refresh_token: body.refresh_token || session.refresh_token,
+        expires_at: Date.now() + (Number(body.expires_in) || 3600) * 1000
+      });
+      return body.access_token;
+    }).catch(function () {
+      writeSession(null);
+      return '';
+    });
   }
 
   function firestoreUrl(path) {
@@ -362,7 +417,7 @@
       body: JSON.stringify({ email: email, password: password })
     }).then(function (body) {
       if (!body || !body.access_token) fail('تسجيل الدخول فشل.');
-      setAdminToken(body.access_token);
+      storeAuth(body);
       return body;
     });
   }
@@ -389,8 +444,8 @@
       });
     },
     listOrders: function () {
-      return Promise.resolve().then(function () {
-        if (!adminToken()) fail('محتاج تسجيل دخول الأدمن الأول عشان تشوف الطلبات.');
+      return ensureToken().then(function (token) {
+        if (!token) fail('محتاج تسجيل دخول الأدمن الأول عشان تشوف الطلبات.');
         return request(sbUrl('/rest/v1/' + config.table + '?select=*&order=created_at.desc&limit=300'), {
           headers: sbHeaders(true)
         }).then(function (rows) {
@@ -399,8 +454,8 @@
       });
     },
     updateOrderStatus: function (id, patch) {
-      return Promise.resolve().then(function () {
-        if (!adminToken()) fail('محتاج تسجيل دخول الأدمن الأول.');
+      return ensureToken().then(function (token) {
+        if (!token) fail('محتاج تسجيل دخول الأدمن الأول.');
         return request(sbUrl('/rest/v1/' + config.table + '?id=eq.' + encodeURIComponent(id) + '&select=status'), {
           headers: sbHeaders(true)
         }).then(function (rows) {
@@ -435,8 +490,7 @@
   };
 
   function changePassword(newPassword) {
-    return Promise.resolve().then(function () {
-      var token = adminToken();
+    return ensureToken().then(function (token) {
       if (!token) fail('محتاج تسجيل دخول الأدمن الأول.');
       if (!newPassword || String(newPassword).length < 8) fail('كلمة السر لازم 8 حروف على الأقل.');
       return request(sbUrl('/auth/v1/user'), {
@@ -450,8 +504,7 @@
   }
 
   function deleteOrder(id) {
-    return Promise.resolve().then(function () {
-      var token = adminToken();
+    return ensureToken().then(function (token) {
       if (!token) fail('محتاج تسجيل دخول الأدمن الأول.');
       if (!id) fail('الطلب مش محدد.');
       return request(sbUrl('/rest/v1/' + config.table + '?id=eq.' + encodeURIComponent(id)), {
@@ -507,8 +560,7 @@
   }
 
   function whoAmI() {
-    return Promise.resolve().then(function () {
-      var token = adminToken();
+    return ensureToken().then(function (token) {
       if (!token) return { email: '' };
       return request(sbUrl('/auth/v1/user'), {
         headers: { apikey: config.supabaseKey, Authorization: 'Bearer ' + token }
@@ -572,8 +624,12 @@
     trackOrders: trackOrders,
     updatePasswordWithToken: updatePasswordWithToken,
     adoptSession: function (token) { setAdminToken(token); },
-    signOutAdmin: function () { setAdminToken(''); },
-    isAdminSignedIn: function () { return !!adminToken(); },
+    signOutAdmin: function () { writeSession(null); },
+    isAdminSignedIn: function () {
+      var session = readSession();
+      return !!(session && (session.access_token || session.refresh_token));
+    },
+    refreshSession: ensureToken,
     makeOrderId: makeOrderId,
     buildOrder: buildOrder
   };

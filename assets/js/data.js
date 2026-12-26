@@ -114,7 +114,7 @@ window.SHOP_DATA = {
       "oldPrice": 190,
       "series": "selah",
       "category": "office",
-      "image": "assets/img/selah-soc-2-ed.jpg",
+      "image": "assets/img/selah-soc-2-ed.webp",
       "note": ""
     },
     {
@@ -124,7 +124,7 @@ window.SHOP_DATA = {
       "oldPrice": 175,
       "series": "selah",
       "category": "office",
-      "image": "assets/img/selah-soc-1-ed.jpg",
+      "image": "assets/img/selah-soc-1-ed.webp",
       "note": ""
     },
     {
@@ -134,7 +134,7 @@ window.SHOP_DATA = {
       "oldPrice": 155,
       "series": "selah",
       "category": "office",
-      "image": "assets/img/selah-din-1-ed.jpg",
+      "image": "assets/img/selah-din-1-ed.webp",
       "note": ""
     },
     {
@@ -144,7 +144,7 @@ window.SHOP_DATA = {
       "oldPrice": 150,
       "series": "selah",
       "category": "office",
-      "image": "assets/img/selah-din-4-ebt.jpg",
+      "image": "assets/img/selah-din-4-ebt.webp",
       "note": ""
     },
     {
@@ -154,7 +154,7 @@ window.SHOP_DATA = {
       "oldPrice": 155,
       "series": "selah",
       "category": "office",
-      "image": "assets/img/selah-din-5-ebt.jpg",
+      "image": "assets/img/selah-din-5-ebt.webp",
       "note": ""
     },
     {
@@ -164,7 +164,7 @@ window.SHOP_DATA = {
       "oldPrice": 155,
       "series": "selah",
       "category": "office",
-      "image": "assets/img/selah-din-6-ebt.jpg",
+      "image": "assets/img/selah-din-6-ebt.webp",
       "note": ""
     },
     {
@@ -174,7 +174,7 @@ window.SHOP_DATA = {
       "oldPrice": 180,
       "series": "selah",
       "category": "office",
-      "image": "assets/img/selah-math-1-ebt.jpg",
+      "image": "assets/img/selah-math-1-ebt.webp",
       "note": ""
     },
     {
@@ -184,7 +184,7 @@ window.SHOP_DATA = {
       "oldPrice": 180,
       "series": "selah",
       "category": "office",
-      "image": "assets/img/selah-math-3-ebt.jpg",
+      "image": "assets/img/selah-math-3-ebt.webp",
       "note": ""
     },
     {
@@ -194,7 +194,7 @@ window.SHOP_DATA = {
       "oldPrice": 175,
       "series": "selah",
       "category": "office",
-      "image": "assets/img/selah-math-1-ed.jpg",
+      "image": "assets/img/selah-math-1-ed.webp",
       "note": ""
     },
     {
@@ -204,7 +204,7 @@ window.SHOP_DATA = {
       "oldPrice": 180,
       "series": "selah",
       "category": "office",
-      "image": "assets/img/selah-math-2-ed.jpg",
+      "image": "assets/img/selah-math-2-ed.webp",
       "note": ""
     },
     {
@@ -214,7 +214,7 @@ window.SHOP_DATA = {
       "oldPrice": 215,
       "series": "selah",
       "category": "office",
-      "image": "assets/img/selah-ar-1-ed.jpg",
+      "image": "assets/img/selah-ar-1-ed.webp",
       "note": ""
     },
     {
@@ -224,7 +224,7 @@ window.SHOP_DATA = {
       "oldPrice": 185,
       "series": "selah",
       "category": "office",
-      "image": "assets/img/selah-ar-1-ebt.jpg",
+      "image": "assets/img/selah-ar-1-ebt.webp",
       "note": ""
     },
     {
@@ -234,7 +234,7 @@ window.SHOP_DATA = {
       "oldPrice": 185,
       "series": "selah",
       "category": "office",
-      "image": "assets/img/selah-ar-2-ebt.jpg",
+      "image": "assets/img/selah-ar-2-ebt.webp",
       "note": ""
     },
     {
@@ -244,7 +244,7 @@ window.SHOP_DATA = {
       "oldPrice": 175,
       "series": "tasees",
       "category": "office",
-      "image": "assets/img/tasees-ar-1.jpg",
+      "image": "assets/img/tasees-ar-1.webp",
       "note": ""
     },
     {
@@ -254,7 +254,7 @@ window.SHOP_DATA = {
       "oldPrice": 175,
       "series": "tasees",
       "category": "office",
-      "image": "assets/img/tasees-ar-2.jpg",
+      "image": "assets/img/tasees-ar-2.webp",
       "note": ""
     },
     {
@@ -264,7 +264,7 @@ window.SHOP_DATA = {
       "oldPrice": 189,
       "series": "tasees",
       "category": "office",
-      "image": "assets/img/tasees-ar-4.jpg",
+      "image": "assets/img/tasees-ar-4.webp",
       "note": ""
     },
     {
@@ -274,7 +274,7 @@ window.SHOP_DATA = {
       "oldPrice": 170,
       "series": "tasees",
       "category": "office",
-      "image": "assets/img/tasees-math-1.jpg",
+      "image": "assets/img/tasees-math-1.webp",
       "note": ""
     },
     {
@@ -284,7 +284,7 @@ window.SHOP_DATA = {
       "oldPrice": 175,
       "series": "tasees",
       "category": "office",
-      "image": "assets/img/tasees-math-2.jpg",
+      "image": "assets/img/tasees-math-2.webp",
       "note": ""
     },
     {
@@ -294,7 +294,7 @@ window.SHOP_DATA = {
       "oldPrice": 179,
       "series": "tasees",
       "category": "office",
-      "image": "assets/img/tasees-math-4.jpg",
+      "image": "assets/img/tasees-math-4.webp",
       "note": ""
     },
     {
@@ -304,7 +304,7 @@ window.SHOP_DATA = {
       "oldPrice": 210,
       "series": "tasees",
       "category": "office",
-      "image": "assets/img/tasees-math-en-1.jpg",
+      "image": "assets/img/tasees-math-en-1.webp",
       "note": ""
     },
     {
@@ -314,7 +314,7 @@ window.SHOP_DATA = {
       "oldPrice": 175,
       "series": "tasees",
       "category": "office",
-      "image": "assets/img/tasees-soc-4.jpg",
+      "image": "assets/img/tasees-soc-4.webp",
       "note": ""
     },
     {
@@ -324,7 +324,7 @@ window.SHOP_DATA = {
       "oldPrice": 175,
       "series": "tasees",
       "category": "office",
-      "image": "assets/img/tasees-soc-5.jpg",
+      "image": "assets/img/tasees-soc-5.webp",
       "note": ""
     },
     {
@@ -334,7 +334,7 @@ window.SHOP_DATA = {
       "oldPrice": 110,
       "series": "karasa",
       "category": "office",
-      "image": "assets/img/karasa-1.jpg",
+      "image": "assets/img/karasa-1.webp",
       "note": ""
     },
     {
@@ -344,7 +344,7 @@ window.SHOP_DATA = {
       "oldPrice": 115,
       "series": "karasa",
       "category": "office",
-      "image": "assets/img/karasa-2.jpg",
+      "image": "assets/img/karasa-2.webp",
       "note": ""
     },
     {
@@ -354,7 +354,7 @@ window.SHOP_DATA = {
       "oldPrice": 120,
       "series": "karasa",
       "category": "office",
-      "image": "assets/img/karasa-3.jpg",
+      "image": "assets/img/karasa-3.webp",
       "note": ""
     },
     {
@@ -364,7 +364,7 @@ window.SHOP_DATA = {
       "oldPrice": 125,
       "series": "karasa",
       "category": "office",
-      "image": "assets/img/karasa-4.jpg",
+      "image": "assets/img/karasa-4.webp",
       "note": ""
     },
     {
@@ -374,7 +374,7 @@ window.SHOP_DATA = {
       "oldPrice": 125,
       "series": "karasa",
       "category": "office",
-      "image": "assets/img/karasa-5.jpg",
+      "image": "assets/img/karasa-5.webp",
       "note": ""
     },
     {
@@ -384,7 +384,7 @@ window.SHOP_DATA = {
       "oldPrice": 125,
       "series": "karasa",
       "category": "office",
-      "image": "assets/img/karasa-6.jpg",
+      "image": "assets/img/karasa-6.webp",
       "note": ""
     },
     {
@@ -394,7 +394,7 @@ window.SHOP_DATA = {
       "oldPrice": 179,
       "series": "moaser",
       "category": "office",
-      "image": "assets/img/moaser-en-1-ebt.jpg",
+      "image": "assets/img/moaser-en-1-ebt.webp",
       "note": ""
     },
     {
@@ -404,7 +404,7 @@ window.SHOP_DATA = {
       "oldPrice": 179,
       "series": "moaser",
       "category": "office",
-      "image": "assets/img/moaser-en-2-ebt.jpg",
+      "image": "assets/img/moaser-en-2-ebt.webp",
       "note": ""
     },
     {
@@ -414,7 +414,7 @@ window.SHOP_DATA = {
       "oldPrice": 199,
       "series": "moaser",
       "category": "office",
-      "image": "assets/img/moaser-en-3-ebt.jpg",
+      "image": "assets/img/moaser-en-3-ebt.webp",
       "note": ""
     },
     {
@@ -424,7 +424,7 @@ window.SHOP_DATA = {
       "oldPrice": 199,
       "series": "moaser",
       "category": "office",
-      "image": "assets/img/moaser-en-4-ebt.jpg",
+      "image": "assets/img/moaser-en-4-ebt.webp",
       "note": ""
     },
     {
@@ -434,7 +434,7 @@ window.SHOP_DATA = {
       "oldPrice": 199,
       "series": "moaser",
       "category": "office",
-      "image": "assets/img/moaser-en-5-ebt.jpg",
+      "image": "assets/img/moaser-en-5-ebt.webp",
       "note": ""
     },
     {
@@ -444,7 +444,7 @@ window.SHOP_DATA = {
       "oldPrice": 199,
       "series": "moaser",
       "category": "office",
-      "image": "assets/img/moaser-en-6-ebt.jpg",
+      "image": "assets/img/moaser-en-6-ebt.webp",
       "note": ""
     },
     {
@@ -454,7 +454,7 @@ window.SHOP_DATA = {
       "oldPrice": 130,
       "series": "moaser",
       "category": "office",
-      "image": "assets/img/moaser-en-kg1.jpg",
+      "image": "assets/img/moaser-en-kg1.webp",
       "note": ""
     },
     {
@@ -464,7 +464,7 @@ window.SHOP_DATA = {
       "oldPrice": 130,
       "series": "moaser",
       "category": "office",
-      "image": "assets/img/moaser-en-kg2.jpg",
+      "image": "assets/img/moaser-en-kg2.webp",
       "note": ""
     },
     {
@@ -474,7 +474,7 @@ window.SHOP_DATA = {
       "oldPrice": 210,
       "series": "moaser",
       "category": "office",
-      "image": "assets/img/moaser-math-kg1.jpg",
+      "image": "assets/img/moaser-math-kg1.webp",
       "note": ""
     },
     {
@@ -484,7 +484,7 @@ window.SHOP_DATA = {
       "oldPrice": 220,
       "series": "moaser",
       "category": "office",
-      "image": "assets/img/moaser-math-kg2.jpg",
+      "image": "assets/img/moaser-math-kg2.webp",
       "note": ""
     },
     {
@@ -494,7 +494,7 @@ window.SHOP_DATA = {
       "oldPrice": 279,
       "series": "moaser",
       "category": "office",
-      "image": "assets/img/moaser-math-1-ebt.jpg",
+      "image": "assets/img/moaser-math-1-ebt.webp",
       "note": ""
     },
     {
@@ -504,7 +504,7 @@ window.SHOP_DATA = {
       "oldPrice": 210,
       "series": "moaser",
       "category": "office",
-      "image": "assets/img/moaser-en-1-ed.jpg",
+      "image": "assets/img/moaser-en-1-ed.webp",
       "note": ""
     },
     {
@@ -514,7 +514,7 @@ window.SHOP_DATA = {
       "oldPrice": 189,
       "series": "moaser",
       "category": "office",
-      "image": "assets/img/moaser-math-1-ed.jpg",
+      "image": "assets/img/moaser-math-1-ed.webp",
       "note": ""
     },
     {
@@ -524,7 +524,7 @@ window.SHOP_DATA = {
       "oldPrice": 225,
       "series": "moaser",
       "category": "office",
-      "image": "assets/img/moaser-hello-1-ed.jpg",
+      "image": "assets/img/moaser-hello-1-ed.webp",
       "note": ""
     },
     {
@@ -534,7 +534,7 @@ window.SHOP_DATA = {
       "oldPrice": 225,
       "series": "moaser",
       "category": "office",
-      "image": "assets/img/moaser-hello-2-ed.jpg",
+      "image": "assets/img/moaser-hello-2-ed.webp",
       "note": ""
     },
     {
@@ -544,7 +544,7 @@ window.SHOP_DATA = {
       "oldPrice": 210,
       "series": "moaser",
       "category": "office",
-      "image": "assets/img/moaser-summary-2-ed.jpg",
+      "image": "assets/img/moaser-summary-2-ed.webp",
       "note": ""
     },
     {
@@ -554,7 +554,7 @@ window.SHOP_DATA = {
       "oldPrice": 145,
       "series": "step",
       "category": "office",
-      "image": "assets/img/step-kg1.jpg",
+      "image": "assets/img/step-kg1.webp",
       "note": ""
     },
     {
@@ -564,7 +564,7 @@ window.SHOP_DATA = {
       "oldPrice": 150,
       "series": "step",
       "category": "office",
-      "image": "assets/img/step-kg2.jpg",
+      "image": "assets/img/step-kg2.webp",
       "note": ""
     },
     {
@@ -574,7 +574,7 @@ window.SHOP_DATA = {
       "oldPrice": 185,
       "series": "step",
       "category": "office",
-      "image": "assets/img/step-1-ebt.jpg",
+      "image": "assets/img/step-1-ebt.webp",
       "note": ""
     },
     {
@@ -584,7 +584,7 @@ window.SHOP_DATA = {
       "oldPrice": 185,
       "series": "step",
       "category": "office",
-      "image": "assets/img/step-2-ebt.jpg",
+      "image": "assets/img/step-2-ebt.webp",
       "note": ""
     },
     {
@@ -594,7 +594,7 @@ window.SHOP_DATA = {
       "oldPrice": 190,
       "series": "step",
       "category": "office",
-      "image": "assets/img/step-3-ebt.jpg",
+      "image": "assets/img/step-3-ebt.webp",
       "note": ""
     },
     {
@@ -604,7 +604,7 @@ window.SHOP_DATA = {
       "oldPrice": 190,
       "series": "step",
       "category": "office",
-      "image": "assets/img/step-4-ebt.jpg",
+      "image": "assets/img/step-4-ebt.webp",
       "note": ""
     },
     {
@@ -614,7 +614,7 @@ window.SHOP_DATA = {
       "oldPrice": 190,
       "series": "step",
       "category": "office",
-      "image": "assets/img/step-5-ebt.jpg",
+      "image": "assets/img/step-5-ebt.webp",
       "note": ""
     },
     {
@@ -624,7 +624,7 @@ window.SHOP_DATA = {
       "oldPrice": 197,
       "series": "step",
       "category": "office",
-      "image": "assets/img/step-6-ebt.jpg",
+      "image": "assets/img/step-6-ebt.webp",
       "note": ""
     },
     {
@@ -634,7 +634,7 @@ window.SHOP_DATA = {
       "oldPrice": 180,
       "series": "genial",
       "category": "office",
-      "image": "assets/img/genial-1-th.jpg",
+      "image": "assets/img/genial-1-th.webp",
       "note": ""
     },
     {
@@ -644,7 +644,7 @@ window.SHOP_DATA = {
       "oldPrice": 160,
       "series": "genial",
       "category": "office",
-      "image": "assets/img/genial-1-ed.jpg",
+      "image": "assets/img/genial-1-ed.webp",
       "note": ""
     },
     {
@@ -654,7 +654,7 @@ window.SHOP_DATA = {
       "oldPrice": 160,
       "series": "genial",
       "category": "office",
-      "image": "assets/img/genial-2-ed.jpg",
+      "image": "assets/img/genial-2-ed.webp",
       "note": ""
     },
     {
@@ -664,7 +664,7 @@ window.SHOP_DATA = {
       "oldPrice": 160,
       "series": "genial",
       "category": "office",
-      "image": "assets/img/genial-3-ed.jpg",
+      "image": "assets/img/genial-3-ed.webp",
       "note": ""
     },
     {
@@ -674,7 +674,7 @@ window.SHOP_DATA = {
       "oldPrice": 185,
       "series": "lavie",
       "category": "office",
-      "image": "assets/img/lavie-allons-1.jpg",
+      "image": "assets/img/lavie-allons-1.webp",
       "note": ""
     },
     {
@@ -684,7 +684,7 @@ window.SHOP_DATA = {
       "oldPrice": 190,
       "series": "lavie",
       "category": "office",
-      "image": "assets/img/lavie-allons-2.jpg",
+      "image": "assets/img/lavie-allons-2.webp",
       "note": ""
     },
     {
@@ -694,7 +694,7 @@ window.SHOP_DATA = {
       "oldPrice": 185,
       "series": "lavie",
       "category": "office",
-      "image": "assets/img/lavie-allons-3.jpg",
+      "image": "assets/img/lavie-allons-3.webp",
       "note": ""
     },
     {
@@ -704,7 +704,7 @@ window.SHOP_DATA = {
       "oldPrice": 190,
       "series": "lavie",
       "category": "office",
-      "image": "assets/img/lavie-alex-4.jpg",
+      "image": "assets/img/lavie-alex-4.webp",
       "note": ""
     },
     {
@@ -714,7 +714,7 @@ window.SHOP_DATA = {
       "oldPrice": 190,
       "series": "lavie",
       "category": "office",
-      "image": "assets/img/lavie-alex-5.jpg",
+      "image": "assets/img/lavie-alex-5.webp",
       "note": ""
     },
     {
@@ -724,7 +724,7 @@ window.SHOP_DATA = {
       "oldPrice": 185,
       "series": "lavie",
       "category": "office",
-      "image": "assets/img/lavie-alex-6.jpg",
+      "image": "assets/img/lavie-alex-6.webp",
       "note": ""
     },
     {
@@ -734,7 +734,7 @@ window.SHOP_DATA = {
       "oldPrice": 185,
       "series": "lavie",
       "category": "office",
-      "image": "assets/img/lavie-farandole-4.jpg",
+      "image": "assets/img/lavie-farandole-4.webp",
       "note": ""
     },
     {
@@ -744,7 +744,7 @@ window.SHOP_DATA = {
       "oldPrice": 185,
       "series": "lavie",
       "category": "office",
-      "image": "assets/img/lavie-farandole-5.jpg",
+      "image": "assets/img/lavie-farandole-5.webp",
       "note": ""
     },
     {
@@ -754,7 +754,7 @@ window.SHOP_DATA = {
       "oldPrice": 185,
       "series": "lavie",
       "category": "office",
-      "image": "assets/img/lavie-farandole-6.jpg",
+      "image": "assets/img/lavie-farandole-6.webp",
       "note": ""
     },
     {
@@ -764,7 +764,7 @@ window.SHOP_DATA = {
       "oldPrice": 195,
       "series": "lavie",
       "category": "office",
-      "image": "assets/img/lavie-prep-1.jpg",
+      "image": "assets/img/lavie-prep-1.webp",
       "note": ""
     },
     {
@@ -774,7 +774,7 @@ window.SHOP_DATA = {
       "oldPrice": 195,
       "series": "lavie",
       "category": "office",
-      "image": "assets/img/lavie-prep-2.jpg",
+      "image": "assets/img/lavie-prep-2.webp",
       "note": ""
     },
     {
@@ -784,7 +784,7 @@ window.SHOP_DATA = {
       "oldPrice": 170,
       "series": "sindbad",
       "category": "office",
-      "image": "assets/img/sindbad-ar-1.jpg",
+      "image": "assets/img/sindbad-ar-1.webp",
       "note": ""
     },
     {
@@ -794,7 +794,7 @@ window.SHOP_DATA = {
       "oldPrice": 180,
       "series": "sindbad",
       "category": "office",
-      "image": "assets/img/sindbad-ar-2.jpg",
+      "image": "assets/img/sindbad-ar-2.webp",
       "note": ""
     },
     {
@@ -804,7 +804,7 @@ window.SHOP_DATA = {
       "oldPrice": 185,
       "series": "sindbad",
       "category": "office",
-      "image": "assets/img/sindbad-ar-3.jpg",
+      "image": "assets/img/sindbad-ar-3.webp",
       "note": ""
     },
     {
@@ -814,7 +814,7 @@ window.SHOP_DATA = {
       "oldPrice": 185,
       "series": "sindbad",
       "category": "office",
-      "image": "assets/img/sindbad-ar-4.jpg",
+      "image": "assets/img/sindbad-ar-4.webp",
       "note": ""
     },
     {
@@ -824,7 +824,7 @@ window.SHOP_DATA = {
       "oldPrice": 160,
       "series": "sindbad",
       "category": "office",
-      "image": "assets/img/sindbad-math-1.jpg",
+      "image": "assets/img/sindbad-math-1.webp",
       "note": ""
     },
     {
@@ -834,7 +834,7 @@ window.SHOP_DATA = {
       "oldPrice": 175,
       "series": "sindbad",
       "category": "office",
-      "image": "assets/img/sindbad-math-4.jpg",
+      "image": "assets/img/sindbad-math-4.webp",
       "note": ""
     },
     {
@@ -844,7 +844,7 @@ window.SHOP_DATA = {
       "oldPrice": 175,
       "series": "sindbad",
       "category": "office",
-      "image": "assets/img/sindbad-math-5.jpg",
+      "image": "assets/img/sindbad-math-5.webp",
       "note": ""
     },
     {
@@ -854,7 +854,7 @@ window.SHOP_DATA = {
       "oldPrice": 175,
       "series": "sindbad",
       "category": "office",
-      "image": "assets/img/sindbad-math-6.jpg",
+      "image": "assets/img/sindbad-math-6.webp",
       "note": ""
     },
     {
@@ -864,7 +864,7 @@ window.SHOP_DATA = {
       "oldPrice": 170,
       "series": "ostaz",
       "category": "office",
-      "image": "assets/img/ostaz-ar-1.jpg",
+      "image": "assets/img/ostaz-ar-1.webp",
       "note": ""
     },
     {
@@ -874,7 +874,7 @@ window.SHOP_DATA = {
       "oldPrice": 180,
       "series": "ostaz",
       "category": "office",
-      "image": "assets/img/ostaz-ar-2.jpg",
+      "image": "assets/img/ostaz-ar-2.webp",
       "note": ""
     },
     {
@@ -884,7 +884,7 @@ window.SHOP_DATA = {
       "oldPrice": 180,
       "series": "ostaz",
       "category": "office",
-      "image": "assets/img/ostaz-ar-3.jpg",
+      "image": "assets/img/ostaz-ar-3.webp",
       "note": ""
     },
     {
@@ -894,7 +894,7 @@ window.SHOP_DATA = {
       "oldPrice": 165,
       "series": "ostaz",
       "category": "office",
-      "image": "assets/img/ostaz-math-1.jpg",
+      "image": "assets/img/ostaz-math-1.webp",
       "note": ""
     },
     {
@@ -904,7 +904,7 @@ window.SHOP_DATA = {
       "oldPrice": 170,
       "series": "ostaz",
       "category": "office",
-      "image": "assets/img/ostaz-math-4.jpg",
+      "image": "assets/img/ostaz-math-4.webp",
       "note": ""
     },
     {
@@ -914,7 +914,7 @@ window.SHOP_DATA = {
       "oldPrice": 170,
       "series": "ostaz",
       "category": "office",
-      "image": "assets/img/ostaz-math-5.jpg",
+      "image": "assets/img/ostaz-math-5.webp",
       "note": ""
     },
     {
@@ -924,7 +924,7 @@ window.SHOP_DATA = {
       "oldPrice": 239,
       "series": "emtehan",
       "category": "office",
-      "image": "assets/img/emtehan-ar-1-ed.jpg",
+      "image": "assets/img/emtehan-ar-1-ed.webp",
       "note": ""
     },
     {
@@ -934,7 +934,7 @@ window.SHOP_DATA = {
       "oldPrice": 239,
       "series": "emtehan",
       "category": "office",
-      "image": "assets/img/emtehan-ar-2-ed.jpg",
+      "image": "assets/img/emtehan-ar-2-ed.webp",
       "note": ""
     },
     {
@@ -944,7 +944,7 @@ window.SHOP_DATA = {
       "oldPrice": 199,
       "series": "emtehan",
       "category": "office",
-      "image": "assets/img/emtehan-soc-1-ed.jpg",
+      "image": "assets/img/emtehan-soc-1-ed.webp",
       "note": ""
     },
     {
@@ -954,7 +954,7 @@ window.SHOP_DATA = {
       "oldPrice": 205,
       "series": "emtehan",
       "category": "office",
-      "image": "assets/img/emtehan-sci-1-ed.jpg",
+      "image": "assets/img/emtehan-sci-1-ed.webp",
       "note": ""
     },
     {
@@ -964,7 +964,7 @@ window.SHOP_DATA = {
       "oldPrice": 115,
       "series": "faez",
       "category": "office",
-      "image": "assets/img/faez-pc-ar-1.jpg",
+      "image": "assets/img/faez-pc-ar-1.webp",
       "note": ""
     },
     {
@@ -974,7 +974,7 @@ window.SHOP_DATA = {
       "oldPrice": 115,
       "series": "faez",
       "category": "office",
-      "image": "assets/img/faez-pc-ar-2.jpg",
+      "image": "assets/img/faez-pc-ar-2.webp",
       "note": ""
     },
     {
@@ -984,7 +984,7 @@ window.SHOP_DATA = {
       "oldPrice": 130,
       "series": "faez",
       "category": "office",
-      "image": "assets/img/faez-pc-ict-1.jpg",
+      "image": "assets/img/faez-pc-ict-1.webp",
       "note": ""
     },
     {
@@ -994,7 +994,7 @@ window.SHOP_DATA = {
       "oldPrice": 130,
       "series": "faez",
       "category": "office",
-      "image": "assets/img/faez-pc-ict-2.jpg",
+      "image": "assets/img/faez-pc-ict-2.webp",
       "note": ""
     },
     {
@@ -1004,7 +1004,7 @@ window.SHOP_DATA = {
       "oldPrice": 165,
       "series": "faez",
       "category": "office",
-      "image": "assets/img/faez-ai-1.jpg",
+      "image": "assets/img/faez-ai-1.webp",
       "note": ""
     },
     {
@@ -1014,7 +1014,7 @@ window.SHOP_DATA = {
       "oldPrice": 175,
       "series": "faez",
       "category": "office",
-      "image": "assets/img/faez-ai-2.jpg",
+      "image": "assets/img/faez-ai-2.webp",
       "note": ""
     },
     {
@@ -1024,7 +1024,7 @@ window.SHOP_DATA = {
       "oldPrice": 195,
       "series": "faez",
       "category": "office",
-      "image": "assets/img/faez-ai-2-lang.jpg",
+      "image": "assets/img/faez-ai-2-lang.webp",
       "note": ""
     },
     {
@@ -1034,7 +1034,7 @@ window.SHOP_DATA = {
       "oldPrice": 250,
       "series": "pony",
       "category": "office",
-      "image": "assets/img/pony-4.jpg",
+      "image": "assets/img/pony-4.webp",
       "note": ""
     },
     {
@@ -1044,7 +1044,7 @@ window.SHOP_DATA = {
       "oldPrice": 250,
       "series": "pony",
       "category": "office",
-      "image": "assets/img/pony-5.jpg",
+      "image": "assets/img/pony-5.webp",
       "note": ""
     },
     {
@@ -1054,7 +1054,7 @@ window.SHOP_DATA = {
       "oldPrice": 250,
       "series": "pony",
       "category": "office",
-      "image": "assets/img/pony-6.jpg",
+      "image": "assets/img/pony-6.webp",
       "note": ""
     },
     {
@@ -1064,7 +1064,7 @@ window.SHOP_DATA = {
       "oldPrice": 140,
       "series": "bitbybit",
       "category": "office",
-      "image": "assets/img/bitbybit-1.jpg",
+      "image": "assets/img/bitbybit-1.webp",
       "note": ""
     },
     {
@@ -1074,7 +1074,7 @@ window.SHOP_DATA = {
       "oldPrice": 140,
       "series": "bitbybit",
       "category": "office",
-      "image": "assets/img/bitbybit-2.jpg",
+      "image": "assets/img/bitbybit-2.webp",
       "note": ""
     },
     {
@@ -1084,7 +1084,7 @@ window.SHOP_DATA = {
       "oldPrice": 145,
       "series": "bitbybit",
       "category": "office",
-      "image": "assets/img/bitbybit-3.jpg",
+      "image": "assets/img/bitbybit-3.webp",
       "note": ""
     },
     {
@@ -1094,7 +1094,7 @@ window.SHOP_DATA = {
       "oldPrice": 160,
       "series": "hallo",
       "category": "office",
-      "image": "assets/img/hallo-2.jpg",
+      "image": "assets/img/hallo-2.webp",
       "note": ""
     },
     {
@@ -1104,7 +1104,7 @@ window.SHOP_DATA = {
       "oldPrice": 110,
       "series": "emam",
       "category": "office",
-      "image": "assets/img/emam-1-ar.jpg",
+      "image": "assets/img/emam-1-ar.webp",
       "note": "ضمن عرض 15% على سلسلة الإمام"
     },
     {
@@ -1114,7 +1114,7 @@ window.SHOP_DATA = {
       "oldPrice": 50,
       "series": "emam",
       "category": "office",
-      "image": "assets/img/emam-1-ar.jpg",
+      "image": "assets/img/emam-1-ar.webp",
       "note": "ضمن عرض 15% على سلسلة الإمام"
     },
     {
@@ -1124,7 +1124,7 @@ window.SHOP_DATA = {
       "oldPrice": 80,
       "series": "emam",
       "category": "office",
-      "image": "assets/img/emam-1-ar.jpg",
+      "image": "assets/img/emam-1-ar.webp",
       "note": "ضمن عرض 15% على سلسلة الإمام"
     },
     {
@@ -1134,7 +1134,7 @@ window.SHOP_DATA = {
       "oldPrice": 120,
       "series": "emam",
       "category": "office",
-      "image": "assets/img/emam-2-ar.jpg",
+      "image": "assets/img/emam-2-ar.webp",
       "note": "ضمن عرض 15% على سلسلة الإمام"
     },
     {
@@ -1144,7 +1144,7 @@ window.SHOP_DATA = {
       "oldPrice": 50,
       "series": "emam",
       "category": "office",
-      "image": "assets/img/emam-2-ar.jpg",
+      "image": "assets/img/emam-2-ar.webp",
       "note": "ضمن عرض 15% على سلسلة الإمام"
     },
     {
@@ -1154,7 +1154,7 @@ window.SHOP_DATA = {
       "oldPrice": 80,
       "series": "emam",
       "category": "office",
-      "image": "assets/img/emam-2-ar.jpg",
+      "image": "assets/img/emam-2-ar.webp",
       "note": "ضمن عرض 15% على سلسلة الإمام"
     },
     {
@@ -1164,7 +1164,7 @@ window.SHOP_DATA = {
       "oldPrice": 115,
       "series": "emam",
       "category": "office",
-      "image": "assets/img/emam-3-ar.jpg",
+      "image": "assets/img/emam-3-ar.webp",
       "note": "ضمن عرض 15% على سلسلة الإمام"
     },
     {
@@ -1174,7 +1174,7 @@ window.SHOP_DATA = {
       "oldPrice": 55,
       "series": "emam",
       "category": "office",
-      "image": "assets/img/emam-3-ar.jpg",
+      "image": "assets/img/emam-3-ar.webp",
       "note": "ضمن عرض 15% على سلسلة الإمام"
     },
     {
@@ -1184,7 +1184,7 @@ window.SHOP_DATA = {
       "oldPrice": 80,
       "series": "emam",
       "category": "office",
-      "image": "assets/img/emam-3-ar.jpg",
+      "image": "assets/img/emam-3-ar.webp",
       "note": "ضمن عرض 15% على سلسلة الإمام"
     },
     {
@@ -1194,7 +1194,7 @@ window.SHOP_DATA = {
       "oldPrice": 150,
       "series": "morshed",
       "category": "office",
-      "image": "assets/img/morshed-ar-1.jpg",
+      "image": "assets/img/morshed-ar-1.webp",
       "note": ""
     },
     {
@@ -1204,7 +1204,7 @@ window.SHOP_DATA = {
       "oldPrice": 150,
       "series": "morshed",
       "category": "office",
-      "image": "assets/img/morshed-ar-2.jpg",
+      "image": "assets/img/morshed-ar-2.webp",
       "note": ""
     },
     {
@@ -1214,7 +1214,7 @@ window.SHOP_DATA = {
       "oldPrice": 150,
       "series": "morshed",
       "category": "office",
-      "image": "assets/img/morshed-ar-3.jpg",
+      "image": "assets/img/morshed-ar-3.webp",
       "note": ""
     },
     {
@@ -1224,7 +1224,7 @@ window.SHOP_DATA = {
       "oldPrice": 75,
       "series": "morshed",
       "category": "office",
-      "image": "assets/img/morshed-fiqh-1.jpg",
+      "image": "assets/img/morshed-fiqh-1.webp",
       "note": ""
     },
     {
@@ -1234,7 +1234,7 @@ window.SHOP_DATA = {
       "oldPrice": 70,
       "series": "morshed",
       "category": "office",
-      "image": "assets/img/morshed-fiqh-2.jpg",
+      "image": "assets/img/morshed-fiqh-2.webp",
       "note": ""
     },
     {
@@ -1244,7 +1244,7 @@ window.SHOP_DATA = {
       "oldPrice": 80,
       "series": "morshed",
       "category": "office",
-      "image": "assets/img/morshed-fiqh-3.jpg",
+      "image": "assets/img/morshed-fiqh-3.webp",
       "note": ""
     },
     {
@@ -1254,7 +1254,7 @@ window.SHOP_DATA = {
       "oldPrice": 125,
       "series": "morshed",
       "category": "office",
-      "image": "assets/img/morshed-osol-1.jpg",
+      "image": "assets/img/morshed-osol-1.webp",
       "note": ""
     },
     {
@@ -1264,7 +1264,7 @@ window.SHOP_DATA = {
       "oldPrice": 115,
       "series": "morshed",
       "category": "office",
-      "image": "assets/img/morshed-osol-2.jpg",
+      "image": "assets/img/morshed-osol-2.webp",
       "note": ""
     },
     {
@@ -1274,7 +1274,7 @@ window.SHOP_DATA = {
       "oldPrice": 125,
       "series": "morshed",
       "category": "office",
-      "image": "assets/img/morshed-osol-3.jpg",
+      "image": "assets/img/morshed-osol-3.webp",
       "note": ""
     }
   ]
