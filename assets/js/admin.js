@@ -342,12 +342,33 @@
 
   /* ===== الطلبات ===== */
 
+  var STATUS_FLOW = [
+    ['shipped', 'تم الشحن'],
+    ['done', 'تم التوصيل'],
+    ['received', 'تم الاستلام']
+  ];
+
   function statusOf(order) {
     var s = order.status || {};
     if (s.cancelled) return { key: 'cancelled', label: 'ملغي' };
+    if (s.received) return { key: 'received', label: 'تم الاستلام' };
     if (s.done) return { key: 'done', label: 'تم التوصيل' };
-    if (s.read) return { key: 'read', label: 'مقروء' };
+    if (s.shipped) return { key: 'shipped', label: 'تم الشحن' };
     return { key: 'new', label: 'جديد' };
+  }
+
+  function statusButtons(order) {
+    var s = order.status || {};
+    var out = STATUS_FLOW.map(function (pair) {
+      var on = !!s[pair[0]];
+      return '<button type="button" class="adm-btn tiny ' + (on ? 'ok' : 'sec') + '" data-act="status" data-status="' + pair[0] + '">' +
+        (on ? icon('check') : '') + '<span>' + pair[1] + '</span></button>';
+    }).join('');
+    return out +
+      '<button type="button" class="adm-btn tiny ' + (s.cancelled ? 'bad' : 'sec') + '" data-act="status" data-status="cancelled">' +
+      (s.cancelled ? icon('check') : '') + '<span>ملغي</span></button>' +
+      '<button type="button" class="adm-btn tiny ' + (s.read ? 'ok' : 'sec') + '" data-act="status" data-status="read">' +
+      icon('eye') + '<span>' + (s.read ? 'مقروء' : 'علّمه مقروء') + '</span></button>';
   }
 
   function whenText(iso) {
@@ -370,7 +391,7 @@
     var cards = state.orders.map(function (order) {
       var c = order.customer || {};
       var st = statusOf(order);
-      var cls = st.key === 'new' ? 'is-new' : st.key === 'done' ? 'is-done' : st.key === 'cancelled' ? 'is-cancelled' : '';
+      var cls = st.key === 'new' ? 'is-new' : (st.key === 'done' || st.key === 'received') ? 'is-done' : st.key === 'cancelled' ? 'is-cancelled' : st.key === 'shipped' ? 'is-shipped' : '';
       var items = (order.items || []).map(function (item) {
         return '<li><bdi>× ' + esc(item.qty) + '</bdi> ' + esc(item.name) + '</li>';
       }).join('');
@@ -388,11 +409,7 @@
           '<ul class="oc-items">' + items + '</ul>' +
           '<div class="oc-foot">' +
             '<span class="oc-total">' + money(order.total) + '</span>' +
-            '<div class="oc-actions">' +
-              '<button type="button" class="adm-btn tiny ok" data-act="done">' + icon('check') + '<span>' + (order.status && order.status.done ? 'رجّعه جديد' : 'تم التوصيل') + '</span></button>' +
-              '<button type="button" class="adm-btn tiny bad" data-act="cancel">' + icon('close') + '<span>' + (order.status && order.status.cancelled ? 'رجّعه' : 'ملغي') + '</span></button>' +
-              '<button type="button" class="adm-btn tiny sec" data-act="read">' + icon('eye') + '<span>' + (order.status && order.status.read ? 'غير مقروء' : 'علّمه مقروء') + '</span></button>' +
-            '</div>' +
+            '<div class="oc-actions">' + statusButtons(order) + '</div>' +
             '<div class="oc-danger">' +
               '<button type="button" class="adm-btn tiny danger-outline" data-act="delete-order">' + icon('trash') + '<span>حذف نهائي</span></button>' +
             '</div>' +
@@ -736,15 +753,21 @@
       });
       return;
     }
-    if (act === 'done' || act === 'cancel' || act === 'read') {
+    if (act === 'status') {
       var card = action.closest('[data-order]');
       if (!card) return;
       var orderId = card.getAttribute('data-order');
       var order = state.orders.filter(function (o) { return o.id === orderId; })[0];
       var current = (order && order.status) || {};
-      if (act === 'done') setOrderStatus(orderId, { done: !current.done });
-      if (act === 'cancel') setOrderStatus(orderId, { cancelled: !current.cancelled });
-      if (act === 'read') setOrderStatus(orderId, { read: !current.read });
+      var which = action.getAttribute('data-status');
+      var patch = {};
+      if (which === 'read') {
+        patch.read = !current.read;
+      } else {
+        patch[which] = !current[which];
+        if (patch[which] === false) patch[which] = false;
+      }
+      setOrderStatus(orderId, patch);
       return;
     }
   });

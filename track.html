@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0f7b6c">
+<title>تتبع طلبك - مكتبة طيبة</title>
+<link rel="stylesheet" href="assets/css/track.css?v=202612261437">
+</head>
+<body>
+
+<header class="trk-header">
+  <div class="trk-header-in">
+    <a class="trk-brand" href="index.html">
+      <span class="trk-mark" aria-hidden="true">م</span>
+      <span>
+        <strong>مكتبة طيبة</strong>
+        <small>تتبع طلبك</small>
+      </span>
+    </a>
+    <a class="trk-back" href="index.html">رجوع للمتجر</a>
+  </div>
+</header>
+
+<main class="trk-main">
+
+  <section class="trk-card trk-search">
+    <h1>تتبع طلبك</h1>
+    <p class="trk-note">اكتب رقم الموبايل اللي طلبت بيه، وهنقولك طلبك وصل لفين.</p>
+    <form id="track-form">
+      <label class="trk-field">
+        <span>رقم الموبايل</span>
+        <input type="tel" id="track-phone" inputmode="tel" autocomplete="tel" placeholder="01xxxxxxxxx" required>
+      </label>
+      <button type="submit" id="track-submit">اعرض طلباتي</button>
+    </form>
+    <p class="trk-err" id="track-error" hidden></p>
+  </section>
+
+  <div id="track-results"></div>
+
+  <p class="trk-foot">لو عندك مشكلة في الطلب اتصل بينا: <a href="tel:01067785130"><bdi>01067785130</bdi></a></p>
+</main>
+
+<script src="assets/js/orders-api.js?v=202612261437"></script>
+<script src="assets/js/track.js?v=202612261437"></script>
+</body>
+</html>

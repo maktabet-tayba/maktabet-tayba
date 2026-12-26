@@ -1,0 +1,161 @@
+/* مكتبة طيبة — صفحة تتبع الطلب */
+
+:root {
+  --ink: #14231f;
+  --ink-2: #4b5f59;
+  --ink-3: #7b8f89;
+  --teal: #0f7b6c;
+  --teal-dark: #0b5d52;
+  --teal-soft: #e6f2ef;
+  --gold: #c8892a;
+  --sale: #c0392b;
+  --page: #f6f4ef;
+  --card: #ffffff;
+  --hairline: #e4e0d7;
+  --shadow: 0 1px 2px rgba(20, 35, 31, .06), 0 6px 18px rgba(20, 35, 31, .05);
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+
+body {
+  background: var(--page);
+  color: var(--ink);
+  font-family: "Segoe UI", Tahoma, "Noto Naskh Arabic", "Traditional Arabic", Arial, sans-serif;
+  font-size: 15px;
+  line-height: 1.6;
+  -webkit-text-size-adjust: 100%;
+}
+
+a { color: var(--teal-dark); }
+
+.trk-header {
+  background: linear-gradient(180deg, #0f7b6c 0%, #0b5d52 100%);
+  color: #f4efe2;
+  box-shadow: 0 6px 18px rgba(11, 93, 82, .18);
+}
+.trk-header-in {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 12px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.trk-brand { display: flex; align-items: center; gap: 10px; color: #fff; text-decoration: none; }
+.trk-mark {
+  width: 40px; height: 40px; border-radius: 12px;
+  display: grid; place-items: center;
+  background: #f4efe2; color: var(--teal-dark);
+  font-weight: 800; font-size: 19px;
+}
+.trk-brand strong { display: block; font-size: 16px; line-height: 1.2; }
+.trk-brand small { display: block; font-size: 11.5px; opacity: .78; }
+.trk-back {
+  color: #f4efe2; text-decoration: none; font-size: 12.5px;
+  border: 1px solid rgba(255, 255, 255, .32); border-radius: 9px; padding: 7px 12px;
+}
+.trk-back:hover { background: rgba(255, 255, 255, .14); }
+
+.trk-main { max-width: 720px; margin: 0 auto; padding: 20px 16px 60px; }
+
+.trk-card {
+  background: var(--card);
+  border: 1px solid var(--hairline);
+  border-radius: 14px;
+  box-shadow: var(--shadow);
+  padding: 18px;
+}
+.trk-search h1 { margin: 0 0 6px; font-size: 20px; }
+.trk-note { margin: 0 0 14px; color: var(--ink-3); font-size: 13px; }
+
+.trk-field { display: block; margin-bottom: 12px; }
+.trk-field > span { display: block; font-size: 12.5px; color: var(--ink-3); margin-bottom: 6px; }
+.trk-field input {
+  width: 100%; font: inherit; font-size: 15px;
+  padding: 12px 14px; border-radius: 10px;
+  border: 1px solid #d9d4c7; background: #fdfcf8; color: var(--ink);
+  direction: ltr; text-align: left;
+}
+.trk-field input:focus { outline: 2px solid rgba(15, 123, 108, .3); border-color: var(--teal); }
+
+#track-submit {
+  width: 100%; font: inherit; font-weight: 700; font-size: 15px;
+  padding: 12px 16px; border: 0; border-radius: 10px;
+  background: var(--teal); color: #fff; cursor: pointer;
+}
+#track-submit:hover { background: var(--teal-dark); }
+#track-submit:disabled { opacity: .6; cursor: default; }
+
+.trk-err { color: var(--sale); font-size: 13px; margin: 10px 0 0; }
+
+/* ===== نتيجة التتبع ===== */
+.trk-result { margin-top: 16px; }
+.trk-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+.trk-id { font-weight: 700; font-size: 15px; }
+.trk-when { color: var(--ink-3); font-size: 12px; margin: 2px 0 12px; }
+.trk-chip {
+  font-size: 12px; font-weight: 700; padding: 4px 11px; border-radius: 999px;
+  border: 1px solid #d9d4c7; color: var(--ink-2); background: #f6f3ea;
+}
+.trk-chip.new { color: #8a5a12; border-color: #ecd9b6; background: #fbf3e2; }
+.trk-chip.shipped { color: #24618f; border-color: #cfe0ee; background: #e9f2f9; }
+.trk-chip.done { color: #1c7c4a; border-color: #cfe6da; background: #eaf5ef; }
+.trk-chip.received { color: #0d6a4a; border-color: #bfe3d2; background: #e3f4ec; }
+.trk-chip.cancelled { color: var(--sale); border-color: #efd3ce; background: #fbeeec; }
+
+.trk-steps { display: grid; gap: 0; margin: 14px 0 6px; }
+.trk-step { display: flex; align-items: flex-start; gap: 12px; position: relative; padding-bottom: 18px; }
+.trk-step:last-child { padding-bottom: 0; }
+.trk-dot {
+  width: 22px; height: 22px; flex: 0 0 auto; border-radius: 50%;
+  border: 2px solid #d9d4c7; background: #fff;
+  display: grid; place-items: center; font-size: 11px; color: #fff;
+  position: relative; z-index: 1;
+}
+.trk-step.done .trk-dot { background: var(--teal); border-color: var(--teal); }
+.trk-step.done .trk-dot::after { content: "✓"; font-size: 12px; }
+.trk-step.current .trk-dot { background: var(--gold); border-color: var(--gold); box-shadow: 0 0 0 4px rgba(200, 137, 42, .16); }
+.trk-step.current .trk-dot::after { content: "•"; font-size: 18px; line-height: 1; }
+.trk-step::before {
+  content: ""; position: absolute; inset-inline-start: 10px; top: 22px; bottom: 0;
+  width: 2px; background: #e4e0d7;
+}
+.trk-step:last-child::before { display: none; }
+.trk-step.done::before { background: var(--teal); }
+.trk-step-label { font-size: 13.5px; color: var(--ink-2); padding-top: 1px; }
+.trk-step.done .trk-step-label { color: var(--ink); font-weight: 600; }
+.trk-step.current .trk-step-label { color: #8a5a12; font-weight: 700; }
+
+.trk-cancel-banner {
+  margin: 12px 0 4px; padding: 10px 14px; border-radius: 10px;
+  background: #fbeeec; border: 1px solid #efd3ce; color: var(--sale);
+  font-size: 13px; font-weight: 600;
+}
+
+.trk-items { margin: 14px 0 0; padding: 12px 0 0; list-style: none; border-top: 1px dashed var(--hairline); }
+.trk-items li { display: flex; justify-content: space-between; gap: 10px; font-size: 13.5px; padding: 4px 0; }
+.trk-items li span:first-child { color: var(--ink); }
+.trk-items li span:last-child { color: var(--ink-3); white-space: nowrap; }
+
+.trk-foot-row {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--hairline);
+}
+.trk-total { font-weight: 700; font-size: 16px; color: var(--teal-dark); }
+.trk-area { font-size: 12.5px; color: var(--ink-3); }
+
+.trk-empty {
+  margin-top: 16px; padding: 22px 18px; text-align: center;
+  background: var(--card); border: 1px dashed #d9d4c7; border-radius: 14px;
+  color: var(--ink-3); font-size: 13.5px;
+}
+
+.trk-foot { text-align: center; color: var(--ink-3); font-size: 12.5px; margin-top: 24px; }
+
+@media (min-width: 640px) {
+  .trk-search { padding: 24px; }
+  #track-submit { width: auto; min-width: 220px; }
+  .trk-field { max-width: 340px; }
+}

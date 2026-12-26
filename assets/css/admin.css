@@ -289,6 +289,7 @@ h3.adm-h::before {
 }
 .oc.is-new { border-inline-start-color: var(--gold); }
 .oc.is-done { border-inline-start-color: var(--ok); }
+.oc.is-shipped { border-inline-start-color: #2f7fb8; }
 .oc.is-cancelled { border-inline-start-color: var(--sale); opacity: .92; }
 .oc-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
 .oc-id { font-weight: 700; font-size: 13.5px; }
@@ -304,6 +305,8 @@ h3.adm-h::before {
 }
 .oc-chip.new { color: #8a5a12; border-color: #ecd9b6; background: #fbf3e2; }
 .oc-chip.done { color: var(--ok); border-color: #cfe6da; background: #eaf5ef; }
+.oc-chip.received { color: #0d6a4a; border-color: #bfe3d2; background: #e3f4ec; }
+.oc-chip.shipped { color: #24618f; border-color: #cfe0ee; background: #e9f2f9; }
 .oc-chip.read { color: var(--ink-2); }
 .oc-chip.cancelled { color: var(--sale); border-color: #efd3ce; background: #fbeeec; }
 .oc-line { margin: 4px 0; font-size: 13.5px; }

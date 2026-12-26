@@ -160,11 +160,7 @@
             customer: order.customer,
             items: order.items,
             total: order.total,
-            status: {
-              read: patch && patch.read != null ? !!patch.read : !!(order.status && order.status.read),
-              done: patch && patch.done != null ? !!patch.done : !!(order.status && order.status.done),
-              cancelled: patch && patch.cancelled != null ? !!patch.cancelled : !!(order.status && order.status.cancelled)
-            }
+            status: localStatus(order.status, patch)
           };
           return found;
         });
@@ -407,12 +403,23 @@
         return request(sbUrl('/rest/v1/' + config.table + '?id=eq.' + encodeURIComponent(id) + '&select=status'), {
           headers: sbHeaders(true)
         }).then(function (rows) {
-          var current = (rows && rows[0] && rows[0].status) || { read: false, done: false };
+          var current = (rows && rows[0] && rows[0].status) || {};
+          var KEYS = ['shipped', 'done', 'received', 'cancelled'];
           var next = {
             read: patch && patch.read != null ? !!patch.read : !!current.read,
-            done: patch && patch.done != null ? !!patch.done : !!current.done,
-            cancelled: patch && patch.cancelled != null ? !!patch.cancelled : !!current.cancelled
+            shipped: !!current.shipped,
+            done: !!current.done,
+            received: !!current.received,
+            cancelled: !!current.cancelled
           };
+          KEYS.forEach(function (key) {
+            if (patch && patch[key] != null) {
+              next[key] = !!patch[key];
+              if (patch[key]) {
+                KEYS.forEach(function (other) { if (other !== key) next[other] = false; });
+              }
+            }
+          });
           return request(sbUrl('/rest/v1/' + config.table + '?id=eq.' + encodeURIComponent(id)), {
             method: 'PATCH',
             headers: Object.assign(sbHeaders(true), { Prefer: 'return=representation' }),
@@ -451,6 +458,49 @@
         headers: Object.assign(sbHeaders(true), { Prefer: 'return=minimal' })
       }).then(function () {
         return { ok: true, id: id };
+      });
+    });
+  }
+
+  function localStatus(current, patch) {
+    current = current || {};
+    var KEYS = ['shipped', 'done', 'received', 'cancelled'];
+    var next = {
+      read: patch && patch.read != null ? !!patch.read : !!current.read,
+      shipped: !!current.shipped,
+      done: !!current.done,
+      received: !!current.received,
+      cancelled: !!current.cancelled
+    };
+    KEYS.forEach(function (key) {
+      if (patch && patch[key] != null) {
+        next[key] = !!patch[key];
+        if (patch[key]) {
+          KEYS.forEach(function (other) { if (other !== key) next[other] = false; });
+        }
+      }
+    });
+    return next;
+  }
+
+  function trackOrders(phone) {
+    return Promise.resolve().then(function () {
+      if (!String(phone || '').replace(/\D/g, '')) fail('اكتب رقم الموبايل الأول.');
+      return request(sbUrl('/rest/v1/rpc/track_orders'), {
+        method: 'POST',
+        headers: sbHeaders(false),
+        body: JSON.stringify({ p_phone: String(phone) })
+      }).then(function (rows) {
+        return (rows || []).map(function (row) {
+          return {
+            id: row.id,
+            createdAt: row.created_at,
+            status: row.status || {},
+            total: Number(row.total) || 0,
+            items: row.items || [],
+            area: row.area || ''
+          };
+        });
       });
     });
   }
@@ -518,6 +568,7 @@
     requestPasswordReset: requestPasswordReset,
     whoAmI: whoAmI,
     deleteOrder: deleteOrder,
+    trackOrders: trackOrders,
     updatePasswordWithToken: updatePasswordWithToken,
     adoptSession: function (token) { setAdminToken(token); },
     signOutAdmin: function () { setAdminToken(''); },
