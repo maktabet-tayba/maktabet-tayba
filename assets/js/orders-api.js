@@ -372,17 +372,18 @@
     createOrder: function (input) {
       return Promise.resolve().then(function () {
         var order = buildOrder(input, []);
-        return request(sbUrl('/rest/v1/' + config.table), {
+        /* رقم الطلب بيتولّد في قاعدة البيانات (trigger + sequence) عشان يبقى فريد
+           مهما كان اللي العميل شايفه. العميل مابيبعتش id خالص. */
+        return request(sbUrl('/rest/v1/rpc/create_order'), {
           method: 'POST',
-          headers: Object.assign(sbHeaders(false), { Prefer: 'return=minimal' }),
+          headers: sbHeaders(false),
           body: JSON.stringify({
-            id: order.id,
-            customer: order.customer,
-            items: order.items,
-            total: order.total,
-            status: order.status
+            p_customer: order.customer,
+            p_items: order.items,
+            p_total: order.total
           })
-        }).then(function () {
+        }).then(function (id) {
+          order.id = typeof id === 'string' ? id : order.id;
           return order;
         });
       });
