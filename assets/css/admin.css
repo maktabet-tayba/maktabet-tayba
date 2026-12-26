@@ -457,4 +457,28 @@ h3.adm-h::before {
   .adm-table--products td:nth-child(2) { font-size: 12.5px; }
 }
 
+.oc-danger {
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px dashed var(--line);
+  display: flex;
+  justify-content: flex-start;
+}
+.adm-btn.danger-outline {
+  background: transparent;
+  color: var(--sale);
+  border: 1px dashed #e0b7b0;
+  font-weight: 600;
+}
+.adm-btn.danger-outline:hover { background: #fbeeec; border-style: solid; }
+.adm-danger-box {
+  border: 1px solid #efd3ce;
+  background: #fbeeec;
+  border-radius: 10px;
+  padding: 14px 16px;
+}
+.adm-danger-title { margin: 0 0 10px; font-weight: 700; color: var(--sale); font-size: 14px; }
+.adm-line { margin: 6px 0; font-size: 13.5px; }
+.adm-line span { color: var(--muted); font-size: 12px; margin-inline-end: 8px; }
+
 [hidden] { display: none !important; }

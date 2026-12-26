@@ -441,6 +441,20 @@
     });
   }
 
+  function deleteOrder(id) {
+    return Promise.resolve().then(function () {
+      var token = adminToken();
+      if (!token) fail('محتاج تسجيل دخول الأدمن الأول.');
+      if (!id) fail('الطلب مش محدد.');
+      return request(sbUrl('/rest/v1/' + config.table + '?id=eq.' + encodeURIComponent(id)), {
+        method: 'DELETE',
+        headers: Object.assign(sbHeaders(true), { Prefer: 'return=minimal' })
+      }).then(function () {
+        return { ok: true, id: id };
+      });
+    });
+  }
+
   function whoAmI() {
     return Promise.resolve().then(function () {
       var token = adminToken();
@@ -503,6 +517,7 @@
     changePassword: changePassword,
     requestPasswordReset: requestPasswordReset,
     whoAmI: whoAmI,
+    deleteOrder: deleteOrder,
     updatePasswordWithToken: updatePasswordWithToken,
     adoptSession: function (token) { setAdminToken(token); },
     signOutAdmin: function () { setAdminToken(''); },

@@ -59,6 +59,7 @@
     check: 'M4 12l5 5L20 6',
     eye: 'M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12zM12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6',
     reset: 'M3 3v6h6M3.5 9a9 9 0 1 1 2.5 9.5',
+    trash: 'M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14M10 11v6M14 11v6',
     arrow: 'M7 17 17 7M8 7h9v9'
   };
 
@@ -392,6 +393,9 @@
               '<button type="button" class="adm-btn tiny bad" data-act="cancel">' + icon('close') + '<span>' + (order.status && order.status.cancelled ? 'رجّعه' : 'ملغي') + '</span></button>' +
               '<button type="button" class="adm-btn tiny sec" data-act="read">' + icon('eye') + '<span>' + (order.status && order.status.read ? 'غير مقروء' : 'علّمه مقروء') + '</span></button>' +
             '</div>' +
+            '<div class="oc-danger">' +
+              '<button type="button" class="adm-btn tiny danger-outline" data-act="delete-order">' + icon('trash') + '<span>حذف نهائي</span></button>' +
+            '</div>' +
           '</div>' +
         '</article>';
     }).join('');
@@ -626,6 +630,24 @@
       '</form>');
   }
 
+  function deleteDrawer(order) {
+    var c = order.customer || {};
+    openDrawer('' +
+      '<div class="adm-panel-head"><h3>حذف الطلب</h3>' +
+        '<button type="button" class="adm-btn sec tiny" data-act="close-drawer">' + icon('close') + '<span>إلغاء</span></button></div>' +
+      '<div class="adm-danger-box">' +
+        '<p class="adm-danger-title">الطلب ده هيتحذف نهائيًا من قاعدة البيانات.</p>' +
+        '<p class="adm-line"><span>رقم الطلب</span><bdi>' + esc(order.id) + '</bdi></p>' +
+        '<p class="adm-line"><span>الإجمالي</span><b>' + money(order.total) + '</b></p>' +
+        '<p class="adm-line"><span>العميل</span>' + esc(c.name || '—') + '</p>' +
+        '<p class="adm-note">لو عايز الطلب يفضل في السجل وميتحسبش، استخدم «ملغي» بدل الحذف.</p>' +
+      '</div>' +
+      '<div class="adm-actions-row" style="margin-top:16px">' +
+        '<button type="button" class="adm-btn bad" data-act="confirm-delete" data-id="' + esc(order.id) + '">' + icon('trash') + '<span>تأكيد الحذف النهائي</span></button>' +
+        '<button type="button" class="adm-btn sec" data-act="close-drawer">رجوع</button>' +
+      '</div>');
+  }
+
   function passwordDrawer() {
     openDrawer('' +
       '<div class="adm-panel-head"><h3>تغيير كلمة السر</h3>' +
@@ -688,6 +710,30 @@
       try { localStorage.removeItem(PRODUCTS_KEY); } catch (err) { /* تجاهل */ }
       state.products = (DATA.products || []).slice();
       renderApp();
+      return;
+    }
+    if (act === 'delete-order') {
+      var dcard = action.closest('[data-order]');
+      if (!dcard) return;
+      var did = dcard.getAttribute('data-order');
+      var dorder = state.orders.filter(function (o) { return o.id === did; })[0];
+      if (!dorder) return;
+      deleteDrawer(dorder);
+      return;
+    }
+    if (act === 'confirm-delete') {
+      var orderId2 = action.getAttribute('data-id');
+      if (!orderId2) return;
+      action.disabled = true;
+      api.deleteOrder(orderId2).then(function () {
+        state.orders = state.orders.filter(function (o) { return o.id !== orderId2; });
+        closeDrawer();
+        renderApp();
+        flash('تم حذف الطلب ' + orderId2 + ' نهائيًا.', 'ok');
+      }).catch(function (err) {
+        action.disabled = false;
+        flash((err && (err.userMessage || err.message)) || 'مش قادر أحذف الطلب.', 'bad');
+      });
       return;
     }
     if (act === 'done' || act === 'cancel' || act === 'read') {
